@@ -1,6 +1,6 @@
 """Valuation history (every tax-bill year) and the roll number (matricule) for each address.
 
-site/hist/<n>.json, 64 buckets by fnv(street key) % 64: "civic|street key" -> {"m": matricule, "h": {borough: {year: value}}}
+site/hist/<n>.json, 64 buckets by fnv(street key) % 64: "civic|street key" -> {"m": matricule, "h": {borough: [first year, value, ...] or {year: value}}}
 Condo buildings sum their units' values. The borough is kept so same-named streets in
 different boroughs aren't mixed up; the page picks the entry for the report's borough.
 """
@@ -20,6 +20,14 @@ from .market import street_key
 def bkey(name: str) -> str:
     t = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]", "", t)
+
+
+def _compact(ys: dict) -> list | dict:
+    """{year: value} as [first year, value, value, ...] when the years follow each other."""
+    yrs = sorted(ys)
+    if all(y.isdigit() for y in yrs) and [int(y) for y in yrs] == list(range(int(yrs[0]), int(yrs[0]) + len(yrs))):
+        return [int(yrs[0]), *(ys[y] for y in yrs)]
+    return dict(sorted(ys.items()))
 
 
 def build(history_csv: Path, roll_csv: Path, site: Path) -> dict:
@@ -55,7 +63,7 @@ def build(history_csv: Path, roll_csv: Path, site: Path) -> dict:
         if k in mat:
             e["m"] = mat[k]
         if k in hist:
-            e["h"] = {b: dict(sorted(ys.items())) for b, ys in hist[k].items()}
+            e["h"] = {b: _compact(ys) for b, ys in hist[k].items()}
         buckets[fnv(k.split("|", 1)[1]) % nb][k] = e
     for i, bk in enumerate(buckets):
         (out / f"{i}.json").write_text(json.dumps(bk, ensure_ascii=False, separators=(",", ":")))

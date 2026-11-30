@@ -96,6 +96,23 @@ AROUND = {  # what's-around layers: SPVM criminal acts, truck routes, bike lanes
 }
 OVERPASS = "https://overpass.private.coffee/api/interpreter"
 POI_QUERY = Path(__file__).with_name("poi.overpass")
+WATER_QUERY = Path(__file__).with_name("water.overpass")
+OVERPASS_MIRRORS = [OVERPASS, "https://overpass.kumi.systems/api/interpreter", "https://overpass-api.de/api/interpreter"]
+
+
+def overpass(query: Path, dest: Path) -> None:
+    """Runs an Overpass query, trying the public mirrors in turn."""
+    for url in OVERPASS_MIRRORS:
+        try:
+            req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": query.read_text()}).encode(), headers=UA)
+            with urllib.request.urlopen(req, timeout=600) as r:
+                body = r.read()
+            if body.lstrip().startswith(b"{"):
+                dest.write_bytes(body)
+                return
+        except OSError as e:
+            print(f"  {url}: {e}", flush=True)
+    raise RuntimeError(f"No Overpass mirror answered {query.name}")
 
 
 def download_around(raw: Path) -> None:
@@ -104,9 +121,8 @@ def download_around(raw: Path) -> None:
         print(f"Downloading {name}…", flush=True)
         with _open(url) as r, open(raw / name, "wb") as f:
             shutil.copyfileobj(r, f)
-    req = urllib.request.Request(OVERPASS, data=urllib.parse.urlencode({"data": POI_QUERY.read_text()}).encode(), headers=UA)
-    with urllib.request.urlopen(req, timeout=600) as r, open(raw / "osm_poi.json", "wb") as f:
-        shutil.copyfileobj(r, f)
+    overpass(POI_QUERY, raw / "osm_poi.json")
+    overpass(WATER_QUERY, raw / "osm_water.json")
 
 
 def build_around(raw: Path, site: Path) -> None:
@@ -153,7 +169,7 @@ def build_site_data(raw: Path, site: Path) -> None:
     print(places.build(db, raw / "food.csv", raw / "parks.json", raw / "bixi.json", raw / "parking_signs.csv", raw / "stm_gtfs.zip", raw / "geobase.geojson"))
     # valuation growth between the last (fully phased-in) years of the 2020 and 2023 rolls
     print(signals.build(db, raw / "taxes_history.csv", ("2022", "2025")))
-    print(export.export(db, site))
+    print(export.export(db, site, water_json=raw / "osm_water.json"))
     print(mapdata.export(site, raw / "limits.geojson", raw / "stm_gtfs.zip", raw / "food.csv", raw / "parks.json", raw / "bixi.json",
                          raw / "parking_signs.csv", raw / "geobase.geojson"))
     # borough scorecards go into boroughs.json so the page and the agents can use them
@@ -180,9 +196,9 @@ def main() -> None:
     (DATA / "boroughs.json").write_text(json.dumps(market.borough_stats(DATA / "market.sqlite"), ensure_ascii=False, indent=1))
     print("Wrote data/market.sqlite and data/boroughs.json")
     download_open_data(raw)
+    download_around(raw)
     build_site_data(raw, DATA.parent / "site")
     print("Wrote site/addr, site/search and site/map")
-    download_around(raw)
     build_around(raw, DATA.parent / "site")
     print("Wrote site/map/poi.json, crime.json, lines.json and walk.json")
 

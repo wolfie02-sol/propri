@@ -19,6 +19,10 @@ TYPES = ["House", "Duplex", "Triplex", "Fourplex", "Fiveplex", "6+ units", "Cond
 LAND_USE = "Espace de terrain non aménagé%"
 PARK_FLAGS = ["resident", "cleaning", "paid", "limit", "none", "ev"]
 LEAD = {None: 0, "no": 1, "yes": 2, "unknown": 3}
+# other kinds of homes on the roll, beside ordinary dwellings ("Logement"); index = search column "use"
+OTHER_USES = ["", "Chalet ou maison de villégiature", "Logements sociaux et abordables", "Maison de chambres et pension",
+              "Maison pour personnes retraitées autonomes"]
+CONDO_PARKING = ("Stationnement intérieur (condo)", "Stationnement extérieur (condo)")
 
 
 class Dict:
@@ -75,15 +79,29 @@ def risk_bits(r) -> int:
 
 def _records(db: sqlite3.Connection, names: "Dict", signs: "Dict") -> dict[str, dict]:
     recs: dict[str, dict] = {}
-    for c, st, suite, cat, use, units, floors, year, land, bld, value, tax, borough in db.execute(
-            "SELECT civic, street, suite, category, use, units, floors, year_built, land_m2, building_m2, value, tax, borough "
-            "FROM properties WHERE civic IS NOT NULL AND borough IS NOT NULL AND (use = 'Logement' OR category = 'Condominium' OR use LIKE ?)", (LAND_USE,)):
+    # vacant lots and some homes have no tax bill, so no borough: use the roll's own borough code instead
+    votes: dict = defaultdict(lambda: defaultdict(int))
+    for code, b, n in db.execute("SELECT area_code, borough, COUNT(*) FROM properties WHERE borough IS NOT NULL GROUP BY 1, 2"):
+        votes[code][b] += n
+    code_b = {code: max(v, key=v.get) for code, v in votes.items()}
+    others = tuple(OTHER_USES[1:])
+    q = ",".join("?" * len(others))
+    for c, st, suite, cat, use, units, floors, year, land, bld, value, tax, borough, code in db.execute(
+            "SELECT civic, street, suite, category, use, units, floors, year_built, land_m2, building_m2, value, tax, borough, area_code "
+            f"FROM properties WHERE civic IS NOT NULL AND civic < 99990 AND ((borough IS NOT NULL AND (use = 'Logement' OR (category = 'Condominium' AND use = 'Logement'))) "
+            f"OR (use LIKE ? AND category != 'Condominium') OR use IN ({q}))", (LAND_USE, *others)):
+        borough = borough or code_b.get(code)
+        if not borough:
+            continue
         key = f"{c}|{street_key(st)}"
         r = recs.setdefault(key, {"a": f"{c} {st}", "o": borough})
         if use and use.startswith("Espace de terrain"):
-            if "b" not in r and value:
+            if "b" not in r:
                 r["b"] = [0, None, None, None, land, value, round(tax) if tax else None, "L"]
             continue
+        if use in others:
+            r["u"] = OTHER_USES.index(use)
+            units = units or 1
         if cat == "Condominium":
             r.setdefault("s", {})[(suite or "").lstrip("0") or "?"] = [bld, value, round(tax) if tax else None]
             cu = r.setdefault("cu", [None, None, None, None])
@@ -99,12 +117,17 @@ def _records(db: sqlite3.Connection, names: "Dict", signs: "Dict") -> dict[str, 
             prev = r.get("b")
             if not prev or prev[7] in ("C", "L") or (units or 0) > (prev[0] or 0):
                 r["b"] = [units, floors, year, bld, land, value, round(tax) if tax else None, "P"]
+    for c, st, n in db.execute(f"SELECT civic, street, COUNT(*) FROM properties WHERE category = 'Condominium' AND use IN (?, ?) "
+                               "AND civic IS NOT NULL GROUP BY 1, 2", CONDO_PARKING):
+        r = recs.get(f"{c}|{street_key(st)}")
+        if r is not None and (r.get("b") or [None] * 8)[7] == "C":
+            r["pk"] = r.get("pk", 0) + n
     for c, sk, month, kind, text, units in db.execute("SELECT civic, skey, month, kind, text, units FROM permits ORDER BY month DESC"):
         r = recs.get(f"{c}|{sk}")
         if r is not None:
             r["pc"] = r.get("pc", 0) + 1
-            if len(r.setdefault("p", [])) < 8:
-                r["p"].append([month, kind, text[:70], units])
+            if len(r.setdefault("p", [])) < 6:
+                r["p"].append([month, kind, text[:60].rstrip(), units])
     for c, sk, status, date in db.execute("SELECT civic, skey, status, date FROM lead"):
         r = recs.get(f"{c}|{sk}")
         if r is not None:
@@ -124,11 +147,20 @@ def _records(db: sqlite3.Connection, names: "Dict", signs: "Dict") -> dict[str, 
     return recs
 
 
-def export(db_path: Path, site_dir: Path, bucket_bytes: int = 600_000) -> dict:
+def export(db_path: Path, site_dir: Path, bucket_bytes: int = 600_000, water_json: Path | None = None) -> dict:
     db = sqlite3.connect(db_path)
     names, signs = Dict(), Dict()
     recs = _records(db, names, signs)
     db.close()
+    if water_json and Path(water_json).exists():
+        from .water import Water
+        w = Water(Path(water_json))
+        for r in recs.values():
+            g = r.get("g")
+            if g:
+                d = w.dist(g[0], g[1])
+                if d is not None:
+                    r.setdefault("e", {})["water"] = d
     addr = site_dir / "addr"
     addr.mkdir(parents=True, exist_ok=True)
     for old in addr.glob("*.json"):
@@ -177,17 +209,20 @@ def export(db_path: Path, site_dir: Path, bucket_bytes: int = 600_000) -> dict:
                                   (1 if x.get("value_add") else 0) | (2 if x.get("underbuilt") else 0),
                                   *((r.get("t") or [None] * 5)[i] for i in (0, 4, 2)), (r.get("e") or {}).get("hwy"), (r.get("e") or {}).get("rail"),
                                   (r.get("e") or {}).get("can"), (r.get("e") or {}).get("heat"), (r.get("d") or {}).get("str", 0), risk_bits(r),
-                                  (r.get("d") or {}).get("zone"), *(r.get("cu") or [None] * 4)])
+                                  (r.get("d") or {}).get("zone"), *(r.get("cu") or [None] * 4),
+                                  r.get("u", 0), r.get("pk", 0), (r.get("e") or {}).get("water")])
     files = {}
     for i, (borough, rows) in enumerate(sorted(rows_by_b.items())):
         name = re.sub(r"[^a-z0-9]+", "-", borough.lower().encode("ascii", "ignore").decode()).strip("-") or f"b{i}"
-        (search / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+        (search / f"{name}.json").write_text(json.dumps([_trim(r) for r in rows], ensure_ascii=False, separators=(",", ":")))
         files[borough] = {"file": f"search/{name}.json", "rows": len(rows)}
     meta = {"boroughs": files, "types": TYPES, "parking": PARK_FLAGS,
             "columns": ["address", "type", "units", "year", "floors", "building_m2", "land_m2", "value", "tax",
                         "metro", "metro_m", "super_m", "grocery_m", "daycare_m", "park_m", "bixi_m", "lead", "permits", "last_permit",
                         "parking", "lat", "lon", "walk", "growth", "vs_nbr", "reno", "pipeline", "flags2",
-                        "bus", "blue_m", "rem_m", "hwy", "rail", "canopy", "heat", "str", "risk", "zone", "unit_m2_min", "unit_m2_max", "unit_value_min", "unit_value_max"],
+                        "bus", "blue_m", "rem_m", "hwy", "rail", "canopy", "heat", "str", "risk", "zone", "unit_m2_min", "unit_m2_max", "unit_value_min", "unit_value_max",
+                        "use", "condo_parking", "water_m"],
+            "uses": OTHER_USES,
             "scorecards": scorecards(rows_by_b)}
     (search / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     sizes_addr = [p.stat().st_size for p in addr.glob("*.json")]
@@ -195,6 +230,14 @@ def export(db_path: Path, site_dir: Path, bucket_bytes: int = 600_000) -> dict:
     return {"addresses": len(recs), "addr_files": len(sizes_addr), "addr_mb": round(sum(sizes_addr) / 1e6, 1), "addr_max_kb": max(sizes_addr) // 1000,
             "search_rows": sum(len(v) for v in rows_by_b.values()), "search_files": len(sizes_search), "search_mb": round(sum(sizes_search) / 1e6, 1),
             "search_max_kb": max(sizes_search) // 1000}
+
+
+def _trim(row: list, keep: int = 38) -> list:
+    """Drops empty values at the end of a row (the page pads rows back to full length)."""
+    n = len(row)
+    while n > keep and row[n - 1] in (None, 0):
+        n -= 1
+    return row[:n]
 
 
 def scorecards(rows_by_b: dict) -> dict:
