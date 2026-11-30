@@ -4861,7 +4861,7 @@ const SEARCH_SCHEMA = `Return JSON only: {"types": [..], "vals": {..}, "summary"
 async function aiSearch(text, out, btn) {
   const cap = await capReady; if (!cap.sample) return; await Data.getMeta();
   btn.disabled = true; out.textContent = "Reading your request…";
-  const prompt = SEARCH_SCHEMA.replace('"BOROUGHS"', Object.keys(Data.meta.boroughs).join("; ")) + `\n\nThe user (a Montreal real estate broker) asked, possibly in French: """${text.slice(0, 800)}"""`;
+  const prompt = SEARCH_SCHEMA.replace('"BOROUGHS"', Object.keys(Data.meta.boroughs).join("; ")) + `\n\nThe user (${{ buyer: "someone buying or owning a home", broker: "a real estate broker", investor: "a real estate investor" }[Profile.role] || "someone"} in Montreal) asked, possibly in French: """${text.slice(0, 800)}"""`;
   try {
     const res = await cap.sample.json(prompt, { modelTier: "quick" });
     if (!res || typeof res !== "object") throw new Error("bad");
