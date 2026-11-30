@@ -527,6 +527,8 @@ ul.plain { padding-left: 18px; }
 .ainotice p { margin: 0 0 10px; font-size: 14px; }
 .ainotice.pulse { animation: npulse 1s 2; }
 @keyframes npulse { 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, .35); } }
+html:not(.web) .web-only, html.web .art-only { display: none !important; }
+.authform { max-width: 460px; }
 .privacy ul { padding-left: 18px; } .privacy li { margin: 6px 0; }
 #s-types { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #s-listonly .linkbtn { display: inline-block; margin-left: 6px; }
@@ -1362,9 +1364,11 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
     <p class="explain">Propri is a workspace for brokers: a file per client, with document checks, deadlines, notes and calculators. Every number comes from your documents, public data or an assumption you can change.</p>
     <div class="panel privacy"><h2>Privacy and security</h2><ul>
       <li><b>Who can see your files:</b> only you. Files, deadlines, notes, listings and sales are saved in your own space in your Claude account; nobody else can read them, not even teammates or the people who run Propri.</li>
-      <li><b>Sign-in:</b> Propri uses your Claude account, so there's no separate password to steal. If another person signs in on the same browser, Propri clears what the previous person left on that browser.</li>
+      <li class="art-only"><b>Sign-in:</b> Propri uses your Claude account, so there's no separate password to steal. If another person signs in on the same browser, Propri clears what the previous person left on that browser.</li>
+      <li class="web-only"><b>Sign-in:</b> your own Propri account, with a password of 12 characters or more or an emailed sign-in link. Your files are stored in Canada and protected in the database itself, so one broker's account can never read another's. If another person signs in on the same browser, Propri clears what the previous person left there.</li>
       <li><b>Shared computers:</b> use "Sign out and clear this browser" in your profile when you're done. Your files stay in your account and come back when you sign in again.</li>
-      <li><b>What goes to Claude:</b> only what you choose to check, read, tidy or translate (a document, screenshots, a note). It's processed through your Claude account. Propri doesn't keep documents or screenshots, only the findings and notes you save.</li>
+      <li class="art-only"><b>What goes to Claude:</b> only what you choose to check, read, tidy or translate (a document, screenshots, a note). It's processed through your Claude account. Propri doesn't keep documents or screenshots, only the findings and notes you save.</li>
+      <li class="web-only"><b>What goes to Claude:</b> only what you choose to check, read, tidy or translate (a document, screenshots, a note). It's sent to Claude (Anthropic) under Propri's business account, whose terms don't allow it to be used to train models. Propri doesn't keep documents or screenshots, only the findings and notes you save, and logs only how many requests you make, never their content.</li>
       <li><b>Keep less:</b> leave out social insurance numbers, bank details and ID numbers; Propri never needs them.</li>
       <li><b>Your rights and your clients':</b> download a copy of all your data, or delete all of it, from your profile. Delete a client's file when you no longer need it; Propri reminds you about closed files after a year.</li>
       <li><b>Your obligations (Law 25):</b> tell clients you use these tools and why, collect only what the deal needs, and follow your agency's privacy policy and its person in charge of personal information. Propri isn't your agency's official record-keeping system.</li>
@@ -1462,6 +1466,7 @@ const short = (v) => v == null ? "—" : Math.abs(v) >= 1e6 ? "$" + (v / 1e6).to
 const pct = (v, d = 1) => v == null || isNaN(v) ? "—" : v.toFixed(d) + "%";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+const WEB = !!(window.PropriAuth && window.PropriAuth.enabled);  // running as the standalone website (see web/src/platform.js)
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const ICON = {
   star: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
@@ -2295,8 +2300,8 @@ function currentView() { const v = document.querySelector("[data-view]:not([hidd
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (["home", "search", "market", "clients"].includes(h)) { location.replace("#files"); return; }
-  let view = !h || h === "welcome" ? "landing" : h === "login" ? "login" : /^file-/.test(h) ? "file" : ["compare", "how", "map", "listings", "files", "notes", "documents", "tools"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
-  if (!Profile.role && !PUBLIC_VIEWS.includes(view)) { afterLogin = h; view = "login"; }
+  let view = !h || h === "welcome" ? "landing" : h === "login" || h === "reset" ? "login" : /^file-/.test(h) ? "file" : ["compare", "how", "map", "listings", "files", "notes", "documents", "tools"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
+  if ((!Profile.role || (WEB && !PropriAuth.session)) && !PUBLIC_VIEWS.includes(view)) { afterLogin = h; view = "login"; }
   const prev = currentView();
   document.querySelectorAll("[data-view]").forEach((s) => { s.hidden = s.dataset.view !== view; });
   if (view === "login") { renderLogin(); scrollTo(0, 0); }
@@ -6105,7 +6110,7 @@ const Profile = {
     if (v.role === "broker" && (v.name || v.agency || v.phone)) Broker.set({ name: v.name || "", agency: v.agency || "", phone: v.phone || "", email: (Broker.get().email || "") });
     applyRole();
   },
-  signOut() { this.data = null; wipeLocal(); applyRole(); },  // your files stay in your account and come back when you sign in
+  signOut() { this.data = null; wipeLocal(); applyRole(); if (WEB) PropriAuth.signOut(); },  // your files stay in your account and come back when you sign in
 };
 function applyRole() {
   const r = Profile.role || "none";
@@ -6118,7 +6123,38 @@ function applyRole() {
 function forRoles(node, roles) { if (node) node.dataset.for = roles; return node; }
 const PUBLIC_VIEWS = ["landing", "how", "login"];
 let afterLogin = null;
+function authForm(v) {
+  const reset = location.hash === "#reset";
+  const head = el("div", "loginhead"); head.append(el("p", "eyebrow", ""), el("h1", null, reset ? "Choose a new password" : "Sign in to Propri"));
+  head.firstChild.append(el("span", "dot"), "For Quebec real estate brokers");
+  const f = el("form", "formgrid loginextra authform"); f.noValidate = true;
+  const fld = (id, label, type, ac) => { const l = el("label", null, label); const i = el("input"); i.id = id; i.type = type; i.autocomplete = ac; i.required = true; l.append(i); f.append(l); return i; };
+  const msg = el("p", "sub"); msg.setAttribute("role", "status");
+  const acts = el("div", "lctas");
+  const btn = (t, cls) => { const b = el("button", "btn " + (cls || ""), t); b.type = "button"; acts.append(b); return b; };
+  const busy = async (b, fn) => { b.disabled = true; msg.className = "sub"; msg.textContent = ""; try { await fn(); } catch (e) { msg.className = "err"; msg.textContent = (e && e.message) || "Something went wrong. Try again."; } b.disabled = false; };
+  if (reset) {
+    const pw = fld("au-pw", "New password (12 characters or more)", "password", "new-password");
+    const go = btn("Save the new password", "primary big");
+    go.addEventListener("click", () => busy(go, async () => { if (pw.value.length < 12) throw new Error("Use at least 12 characters."); await PropriAuth.updatePassword(pw.value); msg.textContent = "Saved. You're signed in."; setTimeout(() => { location.hash = "files"; }, 800); }));
+    v.replaceChildren(head, f, acts, msg); return;
+  }
+  const em = fld("au-email", "Email", "email", "email"), pw = fld("au-pw", "Password", "password", "current-password");
+  const okEmail = () => { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.focus(); throw new Error("Enter your email address."); } return em.value.trim(); };
+  const si = btn("Sign in", "primary big"), su = btn("Create an account"), ml = btn("Email me a sign-in link", "ghost"), fp = el("button", "linkbtn", "Forgot your password?"); fp.type = "button";
+  f.addEventListener("submit", (e) => { e.preventDefault(); si.click(); });
+  pw.addEventListener("keydown", (e) => { if (e.key === "Enter") si.click(); });
+  const next = () => { location.hash = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "files"; };
+  si.addEventListener("click", () => busy(si, async () => { const e = okEmail(); if (!pw.value) { pw.focus(); throw new Error("Enter your password."); } await PropriAuth.signIn(e, pw.value); next(); }));
+  su.addEventListener("click", () => busy(su, async () => { const e = okEmail(); if (pw.value.length < 12) { pw.focus(); throw new Error("Choose a password of 12 characters or more."); } const r = await PropriAuth.signUp(e, pw.value); if (!r.session) msg.textContent = "Check your email to confirm your address, then sign in."; else next(); }));
+  ml.addEventListener("click", () => busy(ml, async () => { await PropriAuth.sendLink(okEmail()); msg.textContent = "Check your email: the link signs you in."; }));
+  fp.addEventListener("click", () => busy(fp, async () => { await PropriAuth.resetPassword(okEmail()); msg.textContent = "Check your email for a link to choose a new password."; }));
+  const note = el("p", "hint", "Your files are private to your account and stored in Canada.");
+  v.replaceChildren(head, f, acts, fp, msg, note);
+}
 function renderLogin() {
+  if (WEB && !PropriAuth.session) { authForm($("#v-login")); return; }
+  if (WEB && location.hash === "#reset") { authForm($("#v-login")); return; }
   const v = $("#v-login"), who = Profile.me && Profile.me.name, d = Profile.data || {};
   const head = el("div", "loginhead"); head.append(el("p", "eyebrow", ""), el("h1", null, Profile.role ? "Your profile" : "Sign in to Propri"));
   head.firstChild.append(el("span", "dot"), "For Quebec real estate brokers");
@@ -6129,11 +6165,12 @@ function renderLogin() {
   const go = el("button", "btn primary big", Profile.role ? "Save" : "Continue"); go.type = "button";
   go.addEventListener("click", () => {
     Profile.save({ role: "broker", name: $("#lg-name").value.trim(), agency: $("#lg-agency").value.trim(), phone: $("#lg-phone").value.trim() });
-    const to = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "files"; afterLogin = null; location.hash = to;
+    const to = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "files"; afterLogin = null;
+    if (location.hash === "#" + to) route(); else location.hash = to;
   });
   const acts = el("div", "lctas"); acts.append(go);
   if (Profile.role) { const so = el("button", "btn ghost", "Sign out and clear this browser"); so.type = "button"; so.addEventListener("click", () => { Profile.signOut(); location.hash = ""; location.reload(); }); acts.append(so); }
-  const note = el("p", "hint", "Propri runs inside claude.ai, so it uses your Claude account instead of a separate password. Your files, notes and listings stay private to your account.");
+  const note = el("p", "hint", WEB ? `Signed in as ${PropriAuth.email || ""}. Your files, notes and listings stay private to your account.` : "Propri runs inside claude.ai, so it uses your Claude account instead of a separate password. Your files, notes and listings stay private to your account.");
   v.replaceChildren(head, form, acts, note);
   if (Profile.role) v.append(privacyPanel());
 }
@@ -6544,7 +6581,7 @@ function onImagePaste(target, handler) {
 
 /* ==== privacy and security: one account per browser, export, delete everything, AI notice ==== */
 const KEEP_KEYS = ["lang"];
-function wipeLocal() { try { Object.keys(localStorage).forEach((k) => { if (!KEEP_KEYS.includes(k)) localStorage.removeItem(k); }); } catch {} }
+function wipeLocal() { try { Object.keys(localStorage).forEach((k) => { if (!KEEP_KEYS.includes(k) && !/^sb-/.test(k)) localStorage.removeItem(k); }); } catch {} }
 // files saved in this browser belong to one Claude account: if someone else signs in here, clear them
 capReady.then((c) => {
   if (!c.me) return;
@@ -6572,6 +6609,10 @@ async function deleteEverything(status) {
     try { const mineIds = new Set((store.get("mine") || []).map((x) => x.id)); for (const d of (TeamDeals.list || [])) if (mineIds.has(d.id)) { try { await c.db.collection("deals").doc(d.id).delete(); } catch {} } } catch {}
     try { for (const l of (Leases.list || [])) if (l.by === c.me && l.id) { try { await c.db.collection("leases").doc(l.id).delete(); } catch {} } } catch {}
   }
+  if (WEB) {
+    try { const t = await PropriAuth.token(); const r = await fetch("/api/delete-account", { method: "POST", headers: { authorization: "Bearer " + t } }); if (!r.ok) { const e = await r.json().catch(() => ({})); status.textContent = e.message || "Couldn't delete the account. Try again."; return; } } catch { status.textContent = "Couldn't reach the server. Try again."; return; }
+    await PropriAuth.signOut();
+  }
   wipeLocal();
   status.textContent = "Everything is deleted. Reloading…";
   setTimeout(() => { location.hash = ""; location.reload(); }, 900);
@@ -6585,7 +6626,7 @@ function privacyPanel() {
   const del = el("button", "btn ghost danger", "Delete all my data"); del.type = "button";
   const st = el("p", "sub"); st.setAttribute("role", "status");
   del.addEventListener("click", () => {
-    if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = "Yes, delete everything: files, notes, listings, sales"; st.textContent = "This can't be undone. Click again to confirm."; setTimeout(() => { if (del.dataset.sure) { delete del.dataset.sure; del.textContent = "Delete all my data"; st.textContent = ""; } }, 8000); return; }
+    if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = WEB ? "Yes, delete my account and everything in it" : "Yes, delete everything: files, notes, listings, sales"; st.textContent = "This can't be undone. Click again to confirm."; setTimeout(() => { if (del.dataset.sure) { delete del.dataset.sure; del.textContent = "Delete all my data"; st.textContent = ""; } }, 8000); return; }
     del.disabled = true; deleteEverything(st);
   });
   row.append(ex, del); p.append(row, st);
@@ -6596,7 +6637,7 @@ function aiNotice(box) {
   if (store.get("aiOK")) return null;
   const n = el("div", "ainotice"); n.setAttribute("role", "note");
   n.append(el("b", null, "Before you use the AI tools"),
-    el("p", null, "When you check a document, read a screenshot, or tidy or translate a note, that content is sent to Claude (Anthropic) through your Claude account to be processed. Propri doesn't keep the documents or screenshots, only what you save. Your clients' personal information is involved: tell them you use these tools, as Quebec's privacy law (Law 25) expects, and leave out what you don't need (social insurance numbers, bank details, ID numbers)."));
+    el("p", null, "When you check a document, read a screenshot, or tidy or translate a note, that content is sent to Claude (Anthropic) to be processed. Propri doesn't keep the documents or screenshots, only what you save. Your clients' personal information is involved: tell them you use these tools, as Quebec's privacy law (Law 25) expects, and leave out what you don't need (social insurance numbers, bank details, ID numbers)."));
   const ok = el("button", "btn primary", "I understand"); ok.type = "button";
   ok.addEventListener("click", () => { store.set("aiOK", new Date().toISOString()); n.remove(); });
   n.append(ok); if (box) box.prepend(n); return n;

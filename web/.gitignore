@@ -1,0 +1,13 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+# generated at build time
+public/config.js
+public/platform.js
+# city data files: uploaded to the data host, not committed
+public/addr
+public/search
+public/map
+public/hist

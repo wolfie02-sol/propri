@@ -15,7 +15,20 @@ from .rules import COMPARATIVE_FACTOR, MARKET_RENT, NEW_LEASE_PREMIUM, TAL_GUIDE
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def build(listing_files: list[Path], out: Path, db_path: Path, boroughs_path: Path) -> dict:
+WEB_HEAD = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Propri: transaction files, document checks, deadlines, notes and calculators for Quebec real estate brokers.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script src="/platform.js"></script>
+"""
+
+
+def build(listing_files: list[Path], out: Path, db_path: Path, boroughs_path: Path, web: bool = False) -> dict:
     boroughs = json.loads(boroughs_path.read_text())
     db_path = db_path if db_path and db_path.exists() else None
     a = Assumptions()
@@ -68,6 +81,9 @@ def build(listing_files: list[Path], out: Path, db_path: Path, boroughs_path: Pa
     if i18n.exists():
         data["i18n"] = json.loads(i18n.read_text())
     html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    if web:
+        # the standalone website: a full document, with the platform layer (accounts, storage, Claude) loaded first
+        html = WEB_HEAD + html
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
     return {"listings": len(results), "bytes": len(html)}

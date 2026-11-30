@@ -1,0 +1,15 @@
+{
+  "name": "propri-web",
+  "private": true,
+  "type": "module",
+  "description": "Propri as a standalone website: static page + two server functions (Claude, account deletion).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check api/claude.js && node --check api/delete-account.js && node --check src/platform.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.0.0",
+    "@supabase/supabase-js": "2.45.4"
+  },
+  "engines": { "node": ">=20" }
+}
