@@ -861,6 +861,29 @@ td.quote { color: var(--muted); font-size: 12.5px; font-style: italic; }
 .maplegend { top: 66px !important; }
 .btn.small { min-height: 34px; font-size: 13px; text-decoration: none; margin-bottom: 10px; }
 @media (max-width: 900px) { .maplegend { top: auto !important; } }
+
+/* ---- roles and sign-in ---- */
+body[data-role="buyer"] [data-for]:not([data-for~="buyer"]), body[data-role="broker"] [data-for]:not([data-for~="broker"]), body[data-role="investor"] [data-for]:not([data-for~="investor"]) { display: none !important; }
+.signin { min-height: 36px; text-decoration: none; }
+body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
+.acctchip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: #fff; text-decoration: none; transition: border-color .15s; }
+.acctchip:hover { border-color: var(--accent); }
+.acav { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #14b8a6, #0369a1); }
+.actxt { display: flex; flex-direction: column; line-height: 1.1; } .acname { font-weight: 700; font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .acrole { font-size: 11px; color: var(--accent); font-weight: 700; }
+#v-login { max-width: 980px; padding-top: 40px; }
+.loginhead h1 { font-size: clamp(30px, 4vw, 44px); margin: 16px 0 8px; letter-spacing: -.04em; }
+.rolecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 18px; }
+.rolecard { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 22px; border-radius: var(--r); border: 2px solid var(--line); background: #fff; box-shadow: var(--shadow); cursor: pointer; color: var(--muted); font-size: 14px; transition: border-color .15s, transform .2s var(--ease), box-shadow .2s; }
+.rolecard b { color: var(--text); font-size: 18px; } .rolecard:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.rolecard.on { border-color: var(--accent); background: linear-gradient(160deg, #f1fbf8, #fff); box-shadow: 0 0 0 4px rgba(20, 184, 166, .15), var(--shadow); }
+.rolecard .ibadge { width: 44px; height: 44px; border-radius: 14px; }
+.loginextra { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin-bottom: 18px; }
+.loginextra label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); font-weight: 500; }
+.loginextra input { min-height: 44px; border: 1px solid var(--line2); border-radius: var(--r-sm); padding: 6px 12px; background: #fff; font-size: 15px; }
+.solo .clist, .solo .chead .btn, .solo .cinfo, .mine-only .ctabs { display: none !important; }
+.solo .cgrid { grid-template-columns: 1fr; }
+.bento.audience .bcard { min-height: 0; }
+@media (max-width: 900px) { .rolecards { grid-template-columns: 1fr; } .acname { max-width: 80px; } }
 @media (prefers-reduced-motion: reduce) { .rank li .rbar::after { animation: none; } [data-view] *, .grid > .card { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .card:hover { transform: none; } }
 </style>
@@ -878,11 +901,13 @@ td.quote { color: var(--muted); font-size: 12.5px; font-style: italic; }
       <a href="#search" data-tab="search">Find properties</a>
       <a href="#map" data-tab="map">Map</a>
       <a href="#market" data-tab="market">Market</a>
-      <a href="#listings" data-tab="listings">Listings</a>
+      <a href="#listings" data-tab="listings" data-for="broker investor">Listings</a>
       <a href="#clients" data-tab="clients">Clients <span class="navcnt" id="clientcount"></span></a>
-      <a href="#compare" data-tab="compare">Compare <span id="cmpcount"></span></a>
+      <a href="#compare" data-tab="compare" data-for="broker investor">Compare <span id="cmpcount"></span></a>
       <a href="#how" data-tab="how">How it works</a>
     </nav>
+    <a class="btn primary signin" id="signinbtn" href="#login">Sign in</a>
+    <a class="acctchip" id="acctchip" href="#login" hidden aria-label="Your profile"><span class="acav" aria-hidden="true"></span><span class="actxt"><span class="acname"></span><span class="acrole"></span></span></a>
     <button class="langbtn" id="langbtn" type="button"></button>
   </div>
 </div>
@@ -896,7 +921,7 @@ td.quote { color: var(--muted); font-size: 12.5px; font-style: italic; }
         <h1>Know any Montreal property <span class="grad">before you buy it.</span></h1>
         <p class="lead">Propri pulls the city's roll, tax bills, permits, lead tests, bed bugs, fires, flood zones, transit and rents into one clear report for 239,000 buildings, then helps you find the ones worth a closer look.</p>
         <div class="lctas">
-          <a class="btn primary big" href="#home">Start researching <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn primary big" href="#login">Get started <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn big" href="#map">Explore the map</a>
         </div>
         <ul class="trust"><li>Free public data</li><li>Updated with the 2026 roll</li><li>Works on any device</li></ul>
@@ -922,6 +947,16 @@ td.quote { color: var(--muted); font-size: 12.5px; font-style: italic; }
       <div><b>144K</b><span>parking signs mapped</span></div>
       <div><b>19</b><span>boroughs compared</span></div>
     </div>
+
+    <section class="lsec">
+      <p class="kicker">Who it's for</p>
+      <h2>One tool, three ways to use it.</h2>
+      <div class="bento audience">
+        <a class="bcard" href="#login" data-ic="home" data-tone="teal"><b>Buyers and owners</b><span>Look up any home before you buy or sell: value history, risks, schools, safety, what's around, what it costs and what you can afford.</span></a>
+        <a class="bcard" href="#login" data-ic="key" data-tone="sky"><b>Real estate brokers</b><span>Client files, brochures and seller presentations, due diligence dossiers, prospecting, rent-increase notices and a second look at your forms.</span></a>
+        <a class="bcard" href="#login" data-ic="chart" data-tone="brick"><b>Investors</b><span>Underwrite plexes in minutes: cash flow, stress tests, real rents, build potential, and the rent increases for the buildings you own.</span></a>
+      </div>
+    </section>
 
     <section class="lsec">
       <p class="kicker">What you can do</p>
@@ -963,6 +998,9 @@ td.quote { color: var(--muted); font-size: 12.5px; font-style: italic; }
       <p class="err" id="landq-err" role="alert"></p>
     </section>
   </section>
+
+  <!-- SIGN IN -->
+  <section id="v-login" class="page" data-view="login" hidden></section>
 
   <!-- CLIENTS -->
   <section id="v-clients" class="page" data-view="clients" hidden></section>
@@ -1162,8 +1200,8 @@ td.quote { color: var(--muted); font-size: 12.5px; font-style: italic; }
         </fieldset></details>
         <details class="acc"><summary><span>Street parking out front</span><span class="acnt"></span></summary><fieldset class="accbody"><legend class="sr">Street parking out front</legend><div class="chips" id="s-park" role="group" aria-label="Parking rules"></div></fieldset></details>
         <label for="s-sort">Sort by</label>
-        <select id="s-sort"><option value="ppu">Lowest valuation per unit</option><option value="sell">Most likely to sell</option><option value="value">Lowest valuation</option><option value="valuedesc">Highest valuation</option><option value="metro">Closest to metro</option><option value="grocery">Closest to groceries</option><option value="newest">Newest buildings</option><option value="oldest">Oldest buildings</option><option value="units">Most units</option><option value="permits">Most permits</option><option value="vsnbr">Most below neighbours</option><option value="growth">Fastest valuation growth</option><option value="walk">Best walk score</option><option value="reno">Most renovation nearby</option><option value="bus">Most buses</option><option value="blue">Closest to the future Blue line</option></select>
-        <div class="savebox" id="s-clientbox"></div>
+        <select id="s-sort"><option value="ppu">Lowest valuation per unit</option><option value="sell" data-for="broker investor">Most likely to sell</option><option value="value">Lowest valuation</option><option value="valuedesc">Highest valuation</option><option value="metro">Closest to metro</option><option value="grocery">Closest to groceries</option><option value="newest">Newest buildings</option><option value="oldest">Oldest buildings</option><option value="units">Most units</option><option value="permits">Most permits</option><option value="vsnbr">Most below neighbours</option><option value="growth">Fastest valuation growth</option><option value="walk">Best walk score</option><option value="reno">Most renovation nearby</option><option value="bus">Most buses</option><option value="blue">Closest to the future Blue line</option></select>
+        <div class="savebox" id="s-clientbox" data-for="broker"></div>
         <div class="savebox"><label for="s-name">Save these filters as</label><div class="actions"><input id="s-name" type="text" placeholder="e.g. Value-add triplexes near metro"><button class="btn" id="s-save" type="button">Save</button></div></div>
         <div class="savedwrap" hidden><span class="lbl">Saved searches</span><div class="chips" id="s-saved"></div></div>
         <div class="actions sfoot"><button class="btn primary" id="s-go" type="submit">Search</button><button class="btn ghost" id="s-reset" type="reset">Clear</button></div>
@@ -1816,6 +1854,7 @@ const SEV = { 3: "Serious", 2: "Check", 1: "Note" };
 const EXP_COLORS = { "Condo fees": "#a78bfa", Vacancy: "#64748b", "Municipal tax": "#60a5fa", "School tax": "#38bdf8", Insurance: "#2dd4bf", Maintenance: "#f59e0b", Management: "#f472b6", Mortgage: "#0f766e" };
 function panel(title, sub, wide) {
   const p = el("section", "panel" + (wide ? " wide" : "")); p.append(el("h2", null, title));
+  if (typeof ROLE_PANELS !== "undefined" && ROLE_PANELS[title]) p.dataset.for = ROLE_PANELS[title];
   if (sub) p.append(el("p", "sub", sub)); return p;
 }
 function itemList(items) {
@@ -1950,15 +1989,15 @@ function renderDetail(id) {
   kpi("5-year return", n.ret5 == null ? "—" : pct(n.ret5, 1) + " / yr", `On your cash, with ${pct(fin.growth * 100, 1)} price growth`, n.ret5 >= 8 ? "good-t" : n.ret5 != null && n.ret5 < 3 ? "bad-t" : "");
   sum.append(k);
   const act = el("div", "dactions");
-  const bro = el("button", "btn primary", "Client brochure (PDF)"); bro.type = "button";
+  const bro = forRoles(el("button", "btn primary", "Client brochure (PDF)"), "broker"); bro.type = "button";
   bro.addEventListener("click", () => { if (Broker.get().name || act.nextElementSibling?.classList.contains("brokerform")) return brochure(r, bro);
     const fm = brokerForm((ok) => { if (ok) brochure(r, bro); }); fm.querySelector("button[type=submit]").textContent = "Save and make the brochure"; act.after(fm); fm.querySelector("input").focus(); });
-  const broDl = el("button", "btn", "Download brochure"); broDl.type = "button"; broDl.hidden = true;
+  const broDl = forRoles(el("button", "btn", "Download brochure"), "broker"); broDl.type = "button"; broDl.hidden = true;
   broDl.addEventListener("click", async () => offerDownload(`${(L.title || "listing").replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "listing"} - brochure.html`, localizeDoc(await brochureHTML(r)), broDl));
   capReady.then((c) => { broDl.hidden = !c.downloads; });
-  const inv = el("button", "btn", "Investor report (PDF)"); inv.type = "button"; inv.addEventListener("click", () => printHTML(investorHTML(r)));
-  act.append(bro, inv, broDl, clientPicker("Save for a client", (c, btn) => addListingToClient(c, L, btn)));
-  const sheet = el("button", "btn", "Download deal sheet"); sheet.type = "button";
+  const inv = forRoles(el("button", "btn", "Investor report (PDF)"), "broker investor"); inv.type = "button"; inv.addEventListener("click", () => printHTML(investorHTML(r)));
+  act.append(bro, inv, broDl, forRoles(clientPicker("Save for a client", (c, btn) => addListingToClient(c, L, btn)), "broker"));
+  const sheet = forRoles(el("button", "btn", "Download deal sheet"), "broker investor"); sheet.type = "button";
   sheet.addEventListener("click", () => offerDownload(`${(L.title || "listing").replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "listing"} - deal sheet.html`, dealSheetHTML(r), sheet));
   const copy = el("button", "btn", "Copy summary"); copy.type = "button";
   copy.addEventListener("click", async () => {
@@ -2162,9 +2201,11 @@ function renderMarket() {
 function currentView() { const v = document.querySelector("[data-view]:not([hidden])"); return v ? v.dataset.view : "listings"; }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const view = !h || h === "welcome" ? "landing" : h === "home" ? "home" : ["compare", "market", "how", "search", "map", "listings", "clients"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
+  let view = !h || h === "welcome" ? "landing" : h === "home" ? "home" : h === "login" ? "login" : ["compare", "market", "how", "search", "map", "listings", "clients"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
+  if (!Profile.role && !PUBLIC_VIEWS.includes(view)) { afterLogin = h; view = "login"; }
   const prev = currentView();
   document.querySelectorAll("[data-view]").forEach((s) => { s.hidden = s.dataset.view !== view; });
+  if (view === "login") { renderLogin(); scrollTo(0, 0); }
   const tab = view === "detail" ? "listings" : view === "report" ? "home" : view;
   document.querySelectorAll("nav.tabs a").forEach((a) => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (view === "detail") { renderDetail(h); scrollTo(0, 0); $("#v-detail").focus({ preventScroll: true }); }
@@ -2580,7 +2621,7 @@ function renderResults() {
   if (!r.length) { box.replaceChildren(el("div", "empty", "Nothing matches all of these filters. Try a wider distance or fewer filters.")); return; }
   const start = S.page * S.per, slice = r.slice(start, start + S.per);
   const t = el("table", "res"); const th = el("thead"); const hr = el("tr");
-  ["Address", "Type", "Units", "Built", "Valuation", "Per unit", "vs nearby", "2022→25", "Walk", "Metro", "Lead", "Permits", "Risks", "Prospect"].forEach((h) => { const c = el("th", null, h); c.scope = "col"; hr.append(c); });
+  ["Address", "Type", "Units", "Built", "Valuation", "Per unit", "vs nearby", "2022→25", "Walk", "Metro", "Lead", "Permits", "Risks", "Prospect"].forEach((h) => { const c = el("th", null, h); c.scope = "col"; if (h === "Prospect") c.dataset.for = "broker investor"; hr.append(c); });
   th.append(hr); t.append(th);
   const tb = el("tbody");
   slice.forEach((row) => {
@@ -2616,7 +2657,7 @@ function renderResults() {
   const csv = el("button", "btn ghost", "Export CSV"); csv.type = "button"; csv.hidden = true;
   capReady.then((c) => { csv.hidden = !c.downloads; });
   csv.addEventListener("click", () => offerDownload("montreal-search-results.csv", resultsCSV(), csv));
-  const dk = el("button", "btn", "Door-knocking list"); dk.type = "button"; dk.hidden = true; capReady.then((c) => { dk.hidden = !c.downloads; });
+  const dk = forRoles(el("button", "btn", "Door-knocking list"), "broker"); dk.type = "button"; dk.hidden = true; capReady.then((c) => { dk.hidden = !c.downloads; });
   dk.title = "A printable route of these addresses, by street and side";
   dk.addEventListener("click", () => offerDownload("door-knocking-list.html", doorKnockHTML(), dk));
   pager.append(prev, el("span", null, `Page ${S.page + 1} of ${pages} · ${fmt.format(r.length)} results`), next, onmap, copy, dk, csv);
@@ -3875,15 +3916,16 @@ async function renderReport(h) {
   const head = el("section", "rhead");
   const left = el("div"); const eb = el("p", "eyebrow"); eb.append(el("span", "dot"), [rec.borough, type].filter(Boolean).join(" · ")); left.append(eb, el("h1", null, rec.address || `${p.civic} ${p.skey}`));
   const act = el("div", "dactions");
-  const an = el("button", "btn primary", "Analyse it as a listing"); an.type = "button"; an.addEventListener("click", () => prefillFromRecord(rec, civic, street));
+  const an = forRoles(el("button", "btn primary", "Analyse it as a listing"), "broker investor"); an.type = "button"; an.addEventListener("click", () => prefillFromRecord(rec, civic, street));
   act.append(an);
   if (rec.geo) { const mp = el("a", "btn", "Show on the map"); mp.href = "#map"; mp.addEventListener("click", () => { MapView.focusOn = { lat: rec.geo[0], lon: rec.geo[1], label: rec.address }; MapAround.pending = { lat: rec.geo[0], lon: rec.geo[1], label: rec.address }; }); act.append(mp); }
   MAPS(rec, rec.address).forEach(([label, href]) => { const a = el("a", "btn"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = esc(label) + " " + ICON.ext; act.append(a); });
   const dl = el("button", "btn ghost", "Download report"); dl.type = "button"; dl.hidden = true; capReady.then((c) => { dl.hidden = !c.downloads; });
   dl.addEventListener("click", () => offerDownload(`${(rec.address || "property").replace(/[^\w\- ]+/g, "").slice(0, 60)} - property report.html`, reportHTML(rec, type, row), dl));
-  act.append(clientPicker("Save for a client", (c, btn) => addPropToClient(c, rec, addrHash(p.civic, p.skey), btn)));
-  const prn = el("button", "btn", "Client report (print or PDF)"); prn.type = "button"; prn.addEventListener("click", () => printReport(act));
-  const kit = el("button", "btn", "Seller presentation (PDF)"); kit.type = "button";
+  act.append(forRoles(clientPicker("Save for a client", (c, btn) => addPropToClient(c, rec, addrHash(p.civic, p.skey), btn)), "broker"));
+  { const sv = el("button", "btn", "Save this property"); sv.type = "button"; forRoles(sv, "buyer investor"); sv.addEventListener("click", () => addPropToClient(myList(), rec, addrHash(p.civic, p.skey), sv)); act.append(sv); }
+  const prn = forRoles(el("button", "btn", "Client report (print or PDF)"), "broker"); prn.type = "button"; prn.addEventListener("click", () => printReport(act));
+  const kit = forRoles(el("button", "btn", "Seller presentation (PDF)"), "broker"); kit.type = "button";
   kit.addEventListener("click", async () => { kit.disabled = true; const t = kit.textContent; kit.textContent = "Preparing…"; await printHTML(await sellerKitHTML(rec, type, row)); kit.disabled = false; kit.textContent = t; });
   const dos = el("button", "btn", "Due diligence dossier (PDF)"); dos.type = "button";
   dos.addEventListener("click", async () => { dos.disabled = true; const t = dos.textContent; dos.textContent = "Preparing…"; await printHTML(await dossierHTML(rec, type, p)); dos.disabled = false; dos.textContent = t; });
@@ -5173,7 +5215,7 @@ function scoresPanel(rec) {
 
 /* ==== what a buyer can afford (bank qualifying rules: GDS 39%, TDS 44%, stress test) ==== */
 function affordPanel() {
-  const p = panel("What can my client afford?", "The maximum price a lender would likely approve, with the federal stress test. A rough guide, not a pre-approval.", true);
+  const p = panel(Profile.role === "buyer" ? "What can I afford?" : "What can my client afford?", "The maximum price a lender would likely approve, with the federal stress test. A rough guide, not a pre-approval.", true);
   const f = el("div", "bcform affform");
   const fld = (id, label, val) => { const l = el("label", null, label); const i = el("input"); i.id = id; i.type = "text"; i.inputMode = "decimal"; i.value = val; l.append(i); f.append(l); return i; };
   const inc = fld("af-inc", "Household income per year ($)", "120000"), debt = fld("af-debt", "Other debt payments per month ($)", "400"), cash = fld("af-cash", "Cash for the down payment ($)", "80000"), rate = fld("af-rate", "Mortgage rate (%)", (fin.rate * 100).toFixed(2));
@@ -5278,7 +5320,7 @@ function sellScore(r) {
   return Math.min(10, s);
 }
 function prospectCell(row) {
-  const td = el("td", "pcell"); const sel = el("select"); sel.setAttribute("aria-label", "Prospect status for " + row[C.addr]);
+  const td = el("td", "pcell"); td.dataset.for = "broker investor"; const sel = el("select"); sel.setAttribute("aria-label", "Prospect status for " + row[C.addr]);
   PSTATUS.forEach(([v, l]) => { const o = el("option", null, l); o.value = v; sel.append(o); });
   const cur = Prospects.get(row[C.addr]); sel.value = cur ? cur.status || "" : "";
   sel.addEventListener("change", () => { Prospects.set(row[C.addr], { status: sel.value, borough: row[row.length - 1] }); updateProspectCount(); });
@@ -5449,12 +5491,20 @@ function renderLandlords(box) {
 
 /* ==== the Clients page gets three tabs: buyers, prospects, landlords ==== */
 let clientTab = "buyers";
+function myList() { let c = Clients.get("me"); if (!c) { c = newClient("My properties"); c.id = "me"; Clients.save(c); } return c; }
 const _renderClients = renderClients;
 renderClients = function () {
+  const solo = Profile.role === "buyer" || (Profile.role === "investor" && clientTab === "buyers");
+  if (solo) Clients.cur = myList().id;
   _renderClients();
+  const v0 = $("#v-clients"); v0.classList.toggle("solo", solo); v0.classList.toggle("mine-only", Profile.role === "buyer");
+  if (Profile.role === "buyer") { const h = v0.querySelector(".chero"); h.replaceChildren(el("h1", null, "My properties"), el("p", "explain", "Properties you've saved from reports, with what changed since you last looked.")); }
+  if (Profile.role === "investor") { const h = v0.querySelector(".chero"); h.replaceChildren(el("h1", null, "My buildings"), el("p", "explain", "Properties you're watching, the buildings you own and their rent increases, owners you're approaching, and a second look at your forms.")); }
   const v = $("#v-clients"); const tabs = el("div", "ctabs"); tabs.setAttribute("role", "tablist");
-  [["buyers", "Buyers"], ["prospects", "Prospects"], ["landlords", "Rent increases"], ["documents", "Check a form"]].forEach(([k, l]) => {
-    const b = el("button", "ctab", l); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === clientTab));
+  const role = Profile.role;
+  if (role === "buyer") clientTab = "buyers";
+  [["buyers", role === "investor" ? "Saved properties" : "Buyers", "broker investor"], ["landlords", role === "investor" ? "My buildings" : "Rent increases", "broker investor"], ["prospects", "Prospects", "broker investor"], ["documents", "Check a form", "broker investor"]].forEach(([k, l, who]) => {
+    const b = el("button", "ctab", l); b.dataset.for = who; b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === clientTab));
     if (k === "prospects") b.append(el("span", "navcnt", "")), b.lastChild.id = "prospectcount";
     b.addEventListener("click", () => { clientTab = k; renderClients(); }); tabs.append(b);
   });
@@ -5897,6 +5947,78 @@ async function mapGo(it) {
   M.cx = (x0 + x1) / 2; M.cy = (y0 + y1) / 2; M.scale = Math.min(4, Math.max(0.15, Math.min(M.w / (x1 - x0 + 1e-6), M.h / (y1 - y0 + 1e-6)) * 0.8)); M.pin = null; M.draw();
   msg.textContent = civic ? `No residential record at ${civic}; here is the street.` : "";
 }
+
+/* ==== who's using Propri: a buyer or owner, a broker, or an investor ==== */
+const ROLES = {
+  buyer: { label: "Buyer or owner", tag: "Individual", blurb: "Look up any property before you buy or sell: value, risks, schools, safety, what's around and what it costs.", ic: "home", tone: "teal" },
+  broker: { label: "Real estate broker", tag: "Broker", blurb: "Everything for your clients: reports and brochures, prospecting, rent increases, form checks and client files.", ic: "key", tone: "sky" },
+  investor: { label: "Investor", tag: "Investor", blurb: "Find and underwrite plexes: cash flow, stress tests, rents, build potential and your own buildings' rent increases.", ic: "chart", tone: "brick" },
+};
+// sections each role sees; anything not listed is for everyone
+const ROLE_PANELS = {
+  "Your sales nearby": "broker investor", "Rents nearby": "broker investor", "Visit notes": "broker", "Write with Claude": "broker",
+  "Stress test": "broker investor", "Deal tools": "broker investor", "What could be built here": "broker investor",
+};
+const Profile = {
+  data: store.get("profile") || null, me: null,
+  get role() { return this.data && this.data.role; },
+  async load() {
+    const c = await capReady;
+    try { const u = window.claude && window.claude.use ? await window.claude.use("user") : null; if (u) { const m = await u.me(); this.me = m && (m.name || m.id) ? m : null; } } catch {}
+    if (c.db && c.me) {
+      try { const d = await c.db.collection("data/users/" + c.me).doc("profile").get(); const v = d && d.exists ? d.data() : null; if (v && v.role && (!this.data || (v.at || "") > (this.data.at || ""))) { this.data = v; store.set("profile", v); applyRole(); } } catch {}
+    }
+  },
+  save(v) {
+    this.data = Object.assign({}, v, { at: new Date().toISOString() }); store.set("profile", this.data);
+    if (Cap.db && Cap.me) try { Cap.db.collection("data/users/" + Cap.me).doc("profile").set(this.data); } catch {}
+    if (v.role === "broker" && (v.name || v.agency || v.phone)) Broker.set({ name: v.name || "", agency: v.agency || "", phone: v.phone || "", email: (Broker.get().email || "") });
+    applyRole();
+  },
+  signOut() { this.data = null; try { localStorage.removeItem("profile"); } catch {} applyRole(); },
+};
+function applyRole() {
+  const r = Profile.role || "none";
+  document.body.dataset.role = r;
+  const chip = $("#acctchip");
+  if (chip) { chip.hidden = !Profile.role; if (Profile.role) { chip.querySelector(".acname").textContent = (Profile.data.name || (Profile.me && Profile.me.name) || ROLES[r].tag); chip.querySelector(".acrole").textContent = ROLES[r].tag; } }
+  const si = $("#signinbtn"); if (si) si.hidden = !!Profile.role;
+  const cl = document.querySelector('nav.tabs a[data-tab="clients"]'); if (cl) cl.firstChild.textContent = r === "buyer" ? "My properties " : r === "investor" ? "My buildings " : "Clients ";
+}
+function forRoles(node, roles) { if (node) node.dataset.for = roles; return node; }
+const PUBLIC_VIEWS = ["landing", "how", "login"];
+let afterLogin = null;
+function renderLogin() {
+  const v = $("#v-login"), who = Profile.me && Profile.me.name, d = Profile.data || {};
+  let role = d.role || null;
+  const head = el("div", "loginhead"); head.append(el("p", "eyebrow", ""), el("h1", null, Profile.role ? "Your profile" : "Sign in to Propri"));
+  head.firstChild.append(el("span", "dot"), "Welcome");
+  head.append(el("p", "explain", who ? `You're signed in with your Claude account as ${who}. Choose how you'll use Propri; you can change it any time.` : "Choose how you'll use Propri. Your profile is saved privately to your account and you can change it any time."));
+  const cards = el("div", "rolecards"); cards.setAttribute("role", "radiogroup"); cards.setAttribute("aria-label", "How you'll use Propri");
+  const extra = el("div", "loginextra");
+  const fld = (id, label, val, type = "text", ac = "") => { const l = el("label", null, label); const i = el("input"); i.id = id; i.type = type; i.value = val || ""; if (ac) i.autocomplete = ac; l.append(i); return l; };
+  const nameF = fld("lg-name", "Your name", d.name || who || "", "text", "name");
+  const brokerF = el("div", "formgrid"); brokerF.append(fld("lg-agency", "Agency", d.agency || Broker.get().agency || "", "text", "organization"), fld("lg-phone", "Phone", d.phone || Broker.get().phone || "", "tel", "tel"));
+  const showExtra = () => { extra.replaceChildren(nameF); if (role === "broker") extra.append(brokerF, el("p", "hint", "Your agency and phone go on client brochures and reports.")); go.disabled = !role; };
+  Object.entries(ROLES).forEach(([k, R2]) => {
+    const c = el("button", "rolecard" + (k === role ? " on" : "")); c.type = "button"; c.setAttribute("role", "radio"); c.setAttribute("aria-checked", String(k === role));
+    c.append(badge(R2.ic, R2.tone), el("b", null, R2.label), el("span", null, R2.blurb));
+    c.addEventListener("click", () => { role = k; cards.querySelectorAll(".rolecard").forEach((o) => { o.classList.toggle("on", o === c); o.setAttribute("aria-checked", String(o === c)); }); showExtra(); });
+    cards.append(c);
+  });
+  const go = el("button", "btn primary big", Profile.role ? "Save" : "Continue"); go.type = "button";
+  go.addEventListener("click", () => {
+    if (!role) return;
+    Profile.save({ role, name: $("#lg-name").value.trim(), agency: role === "broker" ? ($("#lg-agency") || {}).value || "" : "", phone: role === "broker" ? ($("#lg-phone") || {}).value || "" : "" });
+    const to = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "home"; afterLogin = null; location.hash = to;
+  });
+  const acts = el("div", "lctas"); acts.append(go);
+  if (Profile.role) { const so = el("button", "btn ghost", "Sign out of this browser"); so.type = "button"; so.addEventListener("click", () => { Profile.signOut(); location.hash = ""; }); acts.append(so); }
+  const note = el("p", "hint", "Propri runs inside claude.ai, so it uses your Claude account instead of a separate password. Brokers' listings, clients and notes stay private to each account.");
+  showExtra();
+  v.replaceChildren(head, cards, extra, acts, note);
+}
+
 /* ---- wiring ---- */
 const TYPES = ["Duplex", "Triplex", "Fourplex", "Fiveplex", "6+ units", "House", "Condo"];
 const LTYPES = ["House", "Condo", "Loft / Studio", "Duplex", "Triplex", "Fourplex", "Fiveplex", "6+ units", "Intergenerational", "Mobile home", "Hobby farm", "Cottage", "Land"];
@@ -5921,6 +6043,7 @@ $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; rend
 $("#clear").addEventListener("click", clearFilters);
 $("#allfilt").addEventListener("click", () => toggleLF());
 MineSync.start(); TeamDeals.start(); Sales.start();
+applyRole(); Profile.load().then(() => { applyRole(); if (currentView() === "login") renderLogin(); });
 { const dz = $("#pdfdrop"), fi = $("#pdffile"), msg = $("#pdfmsg");
   dz.addEventListener("click", () => fi.click()); dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } });
   fi.addEventListener("change", () => { handlePdfs(fi.files, msg); fi.value = ""; });
