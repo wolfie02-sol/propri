@@ -492,6 +492,35 @@ ul.plain { padding-left: 18px; }
 .heropeek .pk-dl .dl { padding: 7px 10px; }
 .heropeek .pk-dl .dlwhen { display: flex; justify-content: space-between; width: 100%; }
 @media (max-width: 600px) { .dl { flex-wrap: wrap; } .dl .dlwhat { flex: 1 1 150px; } .dl .linkbtn { margin-left: auto; } .dl .dlwhen { min-width: 92px; } .fhead .fname { font-size: 22px; } }
+/* ---- notes ---- */
+.nlayout { display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start; }
+.nclients { display: grid; gap: 6px; position: sticky; top: 80px; }
+.nclients .newfile { margin: 0 0 6px; }
+.nclients .newfile input { flex-basis: 100%; }
+.nclientpick { display: none; }
+.nmain { min-width: 0; }
+.nmhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.nmhead h2 { margin: 0; }
+.propbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+.pchip { display: inline-flex; gap: 6px; align-items: center; min-height: 38px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font: inherit; font-size: 14px; cursor: pointer; max-width: 100%; }
+.pchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pchip small { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0 7px; font-weight: 700; }
+.pchip[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.pchip[aria-selected="true"] small { background: rgba(255, 255, 255, .25); color: #fff; }
+.padd { display: flex; gap: 6px; flex: 1 1 260px; }
+.padd input, .nsearch, .notemove { background: var(--bg); color: var(--text); border: 1px solid var(--line2); border-radius: 999px; min-height: 38px; padding: 6px 14px; font: inherit; font-size: 14px; }
+.padd input { flex: 1; min-width: 0; }
+.notein { font-size: 16px; }
+.btn.bigmic { min-height: 44px; padding: 10px 20px; font-weight: 600; border-color: var(--accent); color: var(--accent); background: #fff; }
+.btn.bigmic::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #dc2626; }
+.btn.bigmic.rec { background: #fef2f2; border-color: #dc2626; color: #b91c1c; }
+.btn.bigmic.rec::before { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.nhead { margin: 18px 0 6px; font-size: 15px; }
+.nsearch { width: 100%; margin-bottom: 8px; padding-left: 14px !important; }
+.notetop { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.notemove { min-height: 30px; padding: 2px 10px; font-size: 12.5px; max-width: 220px; }
+@media (max-width: 800px) { .nlayout { grid-template-columns: 1fr; } .nclients { display: none; } .nclientpick { display: block; width: 100%; min-height: 44px; margin-bottom: 12px; border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; background: #fff; font: inherit; } }
 #s-types { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #s-listonly .linkbtn { display: inline-block; margin-left: 6px; }
 .checkgrid .check1 { min-height: 36px; color: var(--text); cursor: pointer; }
@@ -959,6 +988,7 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
     </a>
     <nav class="tabs" aria-label="Sections">
       <a href="#files" data-tab="files">Files <span class="navcnt" id="clientcount"></span></a>
+      <a href="#notes" data-tab="notes">Notes</a>
       <a href="#documents" data-tab="documents">Documents</a>
       <a href="#tools" data-tab="tools">Calculators</a>
       <a href="#listings" data-tab="listings">Listings</a>
@@ -1039,6 +1069,7 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
   <section id="v-clients" class="page" data-view="clients" hidden></section>
   <section id="v-files" class="page" data-view="files" hidden></section>
   <section id="v-file" class="page" data-view="file" hidden></section>
+  <section id="v-notes" class="page" data-view="notes" hidden></section>
   <section id="v-documents" class="page" data-view="documents" hidden></section>
   <section id="v-tools" class="page" data-view="tools" hidden></section>
 
@@ -2247,7 +2278,7 @@ function currentView() { const v = document.querySelector("[data-view]:not([hidd
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (["home", "search", "market", "clients"].includes(h)) { location.replace("#files"); return; }
-  let view = !h || h === "welcome" ? "landing" : h === "login" ? "login" : /^file-/.test(h) ? "file" : ["compare", "how", "map", "listings", "files", "documents", "tools"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
+  let view = !h || h === "welcome" ? "landing" : h === "login" ? "login" : /^file-/.test(h) ? "file" : ["compare", "how", "map", "listings", "files", "notes", "documents", "tools"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
   if (!Profile.role && !PUBLIC_VIEWS.includes(view)) { afterLogin = h; view = "login"; }
   const prev = currentView();
   document.querySelectorAll("[data-view]").forEach((s) => { s.hidden = s.dataset.view !== view; });
@@ -2262,6 +2293,7 @@ function route() {
   if (view === "files") renderFiles();
   if (view === "file") { renderFile(h.slice(5)); scrollTo(0, 0); }
   if (view === "documents") renderDocuments();
+  if (view === "notes") renderNotes();
   if (view === "tools") renderTools();
   if (view === "compare") { renderCompare(); scrollTo(0, 0); }
   if (view === "market") { renderRentLog(); renderSales(); }
@@ -5325,22 +5357,22 @@ async function whereAmI(btn, msg) {
 
 /* ==== visit notes: talk or type during a visit, then tidy up and email the client ==== */
 let Dict = null; capReady.then(async () => { try { Dict = window.claude && window.claude.use ? await window.claude.use("dictation").catch(() => null) : null; } catch {} });
-function micButton(area) {
-  const b = el("button", "btn mic", "Dictate"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.hidden = true;
+function micButton(area, label = "Dictate") {
+  const b = el("button", "btn mic", label); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.hidden = true;
   capReady.then(() => setTimeout(() => { b.hidden = !Dict; }, 300));
   let on = false, base = "";
   b.addEventListener("click", () => {
     if (!Dict) return;
     if (on) { Dict.stop().catch(() => {}); return; }
     base = area.value ? area.value.replace(/\s*$/, "") + " " : "";
-    Dict.start().catch((e) => { b.textContent = e && e.code === "not_granted" ? "Microphone not allowed" : "Dictate"; });
+    Dict.start().catch((e) => { b.textContent = e && e.code === "not_granted" ? "Microphone not allowed" : label; });
   });
   if (Dict) attach(); else capReady.then(() => setTimeout(attach, 400));
   function attach() {
     if (!Dict || b.dataset.on) return; b.dataset.on = "1";
     Dict.onPartial(({ text }) => { if (on) area.value = base + text; });
     Dict.onFinal(({ text }) => { if (on) { base += text + " "; area.value = base; area.dispatchEvent(new Event("input")); } });
-    Dict.onState(({ state }) => { on = state === "listening"; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Stop" : "Dictate"; b.classList.toggle("rec", on); });
+    Dict.onState(({ state }) => { on = state === "listening"; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Stop" : label; b.classList.toggle("rec", on); });
   }
   return b;
 }
@@ -6237,41 +6269,16 @@ function renderFile(id) {
     }
   });
   docp.append(dhist, dbox);
-  // notes
-  const np = panel("Notes", "Calls, visits and anything to remember. Type or dictate; Claude can tidy them up or draft the follow-up.", true);
-  const ta = el("textarea", "aitext"); ta.rows = 4; ta.placeholder = "e.g. Visited with the clients. Roof done 2019 per seller, basement humid. They want to offer around 840 if the inspection is clean.";
-  const dk = "note-draft:" + c.id; ta.value = store.get(dk) || ""; ta.addEventListener("input", () => store.set(dk, ta.value));
-  const row = el("div", "writerow");
-  const addN = el("button", "btn primary", "Add to the file"); addN.type = "button";
-  const nlist = el("div", "notes");
-  const drawNotes = () => {
-    nlist.replaceChildren();
-    const all = [...c.log.map((n, i) => ({ ...n, i })), ...(c.visits || []).map((x) => ({ at: x.at, text: (x.address ? x.address + ": " : "") + x.text, visit: true }))].sort((p, q) => String(q.at).localeCompare(String(p.at)));
-    if (!all.length) nlist.append(el("p", "sub", "No notes yet."));
-    all.forEach((n) => { const it = el("div", "note"); it.append(el("small", null, String(n.at).slice(0, 16).replace("T", " ")), el("p", null, n.text));
-      if (!n.visit) { const rm = el("button", "linkbtn", "Delete"); rm.type = "button"; rm.addEventListener("click", () => { c.log.splice(n.i, 1); save(); drawNotes(); }); it.append(rm); }
-      nlist.append(it); });
-  };
-  addN.addEventListener("click", () => { const t = ta.value.trim(); if (!t) { ta.focus(); return; } c.log.unshift({ at: nowLocal(), text: t.slice(0, 8000) }); ta.value = ""; store.set(dk, ""); save(); drawNotes(); });
-  row.append(micButton(ta), addN);
-  const draft = el("textarea", "aitext"); draft.rows = 8; draft.hidden = true; draft.setAttribute("aria-label", "Draft");
-  capReady.then((cap) => {
-    if (!cap.sample) return;
-    const ctx = () => JSON.stringify({ client: c.name, side: c.side, stage: c.stage, property: c.address, price: c.budget, looking_for: c.wants,
-      deadlines: c.deadlines.filter((x) => !x.done).map((x) => [x.label, x.date]), recent_notes: c.log.slice(0, 6).map((n) => n.text.slice(0, 600)) });
-    const run = async (task, b) => {
-      draft.hidden = false; draft.value = "Writing…"; b.disabled = true;
-      const lang = LANG === "fr" ? "Québec French" : "Canadian English";
-      try { const r = await cap.sample(`You assist a Quebec real estate broker. ${task}\nWrite in ${lang}. Use only what's given; mark anything uncertain "to confirm". No legal advice.\nNew note:\n"""${ta.value.slice(0, 6000)}"""\nFile (JSON): ${ctx()}`, { onText: ({ text }) => { draft.value = text; } }); draft.value = r.text; }
-      catch (e) { draft.value = e && e.code === "not_granted" ? "Claude isn't allowed on this page for you." : "Couldn't write that right now. Try again."; }
-      b.disabled = false;
-    };
-    const tidy = el("button", "btn", "Tidy up this note"); tidy.type = "button"; tidy.addEventListener("click", () => run("Turn the new note into clear notes with short headings and a list of next steps with who does what.", tidy));
-    const mail = el("button", "btn", "Draft the follow-up email"); mail.type = "button"; mail.addEventListener("click", () => run("Write a short, warm follow-up email from the broker to the client: what happened, the next steps and the upcoming deadlines. Sign as [Your name].", mail));
-    const sum = el("button", "btn ghost", "Where does this file stand?"); sum.type = "button"; sum.addEventListener("click", () => run("Give the broker a 5-line status of this file: stage, what's done, what's pending, the next deadline and anything at risk.", sum));
-    row.append(tidy, mail, sum);
-  });
-  np.append(ta, row, draft, nlist); drawNotes();
+  // notes, by property
+  const np = panel("Notes", "Pick the property, then record a voice note or type it. Claude can tidy it up, translate it or draft the follow-up.", true);
+  np.append(notesBox(c, { onChange: () => { inputs.address.value = c.address || ""; showAddr(); } }));
+  capReady.then((cap) => { if (!cap.sample) return;
+    const sum = el("button", "btn ghost", "Where does this file stand?"); sum.type = "button"; const out = el("textarea", "aitext"); out.rows = 6; out.hidden = true;
+    sum.addEventListener("click", async () => { out.hidden = false; out.value = "Writing…"; sum.disabled = true;
+      const ctx = JSON.stringify({ client: c.name, side: c.side, stage: c.stage, properties: propsOf(c).map((p) => p.address), deadlines: c.deadlines.filter((x) => !x.done).map((x) => [x.label, x.date]), notes: c.log.slice(0, 8).map((n) => n.text.slice(0, 500)), documents: c.docs.map((d) => [d.title, d.checks.length]) });
+      try { const r = await cap.sample(`You assist a Quebec real estate broker. Give a 5-line status of this file: stage, what's done, what's pending, the next deadline and anything at risk. Write in ${LANG === "fr" ? "Québec French" : "Canadian English"}. Use only this data: ${ctx}`, { onText: ({ text }) => { out.value = text; } }); out.value = r.text; }
+      catch { out.value = "Couldn't write that right now."; } sum.disabled = false; });
+    head.append(sum, out); });
   const parts = [back, head, info, dp, docp, np];
   // properties and listings saved to this client from elsewhere
   if ((c.props || []).length || (c.listings || []).length) {
@@ -6335,6 +6342,134 @@ function renderTools() {
   };
   tabs.forEach(([k, l]) => { const b = el("button", "ctab", l); b.type = "button"; b.dataset.k = k; b.setAttribute("role", "tab"); b.addEventListener("click", () => show(k)); bar.append(b); });
   v.replaceChildren(head, bar, body); show(tabs.some(([k]) => k === cur) ? cur : "costs");
+}
+
+
+/* ==== notes: by client, then by property; typed or dictated ==== */
+function propsOf(c) {
+  const out = [];
+  if (c.address) out.push({ id: "main", address: c.address });
+  (c.properties || []).forEach((p) => out.push(p));
+  return out;
+}
+function notesBox(c, opts = {}) {
+  fileOf(c);
+  const save = () => Clients.save(c);
+  const wrap = el("div", "notesbox");
+  let cur = opts.prop || store.get("noteProp:" + c.id) || "";
+  if (cur && cur !== "" && !propsOf(c).some((p) => p.id === cur)) cur = "";
+  // property chips: general + each property + add
+  const bar = el("div", "propbar"); bar.setAttribute("role", "tablist"); bar.setAttribute("aria-label", "Property");
+  const count = (pid) => c.log.filter((n) => (n.prop || "") === pid).length;
+  const drawBar = () => {
+    bar.replaceChildren();
+    const chip = (pid, label) => { const b = el("button", "pchip"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(cur === pid));
+      b.append(el("span", null, label)); const n = count(pid); if (n) b.append(el("small", null, String(n)));
+      b.addEventListener("click", () => { cur = pid; store.set("noteProp:" + c.id, cur); drawBar(); drawList(); }); return b; };
+    bar.append(chip("", "General"));
+    propsOf(c).forEach((p) => bar.append(chip(p.id, p.address)));
+    const add = el("form", "padd"); const ai = el("input"); ai.placeholder = "Add a property: address"; ai.setAttribute("aria-label", "Add a property: address");
+    const ab = el("button", "btn ghost", "Add"); ab.type = "submit"; add.append(ai, ab);
+    add.addEventListener("submit", (e) => { e.preventDefault(); const a = ai.value.trim(); if (!a) { ai.focus(); return; }
+      if (!c.address) { c.address = a; cur = "main"; } else { c.properties = c.properties || []; const p = { id: "p" + Date.now().toString(36), address: a }; c.properties.push(p); cur = p.id; }
+      store.set("noteProp:" + c.id, cur); save(); drawBar(); drawList(); if (opts.onChange) opts.onChange(); });
+    bar.append(add);
+  };
+  // composer
+  const ta = el("textarea", "aitext notein"); ta.rows = 5;
+  ta.placeholder = "Type here, or press Record and speak: your words appear as text.";
+  const dk = () => "note-draft:" + c.id + ":" + cur;
+  ta.addEventListener("input", () => store.set(dk(), ta.value));
+  const row = el("div", "writerow");
+  const mic = micButton(ta, "Record"); mic.classList.add("bigmic");
+  const noMic = el("p", "hint", "Voice notes work in Chrome or Edge, and in the Claude desktop app. Elsewhere, type your note."); noMic.hidden = true;
+  capReady.then(() => setTimeout(() => { noMic.hidden = !mic.hidden; }, 500));
+  const saveB = el("button", "btn primary", "Save note"); saveB.type = "button";
+  saveB.addEventListener("click", () => { const t = ta.value.trim(); if (!t) { ta.focus(); return; }
+    c.log.unshift({ at: nowLocal(), text: t.slice(0, 8000), prop: cur || "" }); ta.value = ""; store.set(dk(), ""); save(); drawBar(); drawList(); flash(saveB, "Saved"); if (opts.onChange) opts.onChange(); });
+  row.append(mic, saveB);
+  const draft = el("textarea", "aitext"); draft.rows = 7; draft.hidden = true; draft.setAttribute("aria-label", "Draft");
+  const useDraft = el("button", "btn ghost", "Use this as the note"); useDraft.type = "button"; useDraft.hidden = true;
+  useDraft.addEventListener("click", () => { ta.value = draft.value; ta.dispatchEvent(new Event("input")); draft.hidden = true; useDraft.hidden = true; ta.focus(); });
+  capReady.then((cap) => {
+    if (!cap.sample) return;
+    const propLabel = () => (propsOf(c).find((p) => p.id === cur) || {}).address || "general (no specific property)";
+    const run = async (task, b) => {
+      const src = ta.value.trim(); if (!src && !/status/i.test(task)) { ta.focus(); return; }
+      draft.hidden = false; useDraft.hidden = true; draft.value = "Writing…"; b.disabled = true;
+      try {
+        const r = await cap.sample(`You assist a Quebec real estate broker. ${task}\nUse only what's given; mark anything uncertain "to confirm". No legal advice.\nClient: ${c.name} (${c.side}). Property: ${propLabel()}.\nNote:\n"""${src.slice(0, 6000)}"""\nEarlier notes on this property: ${JSON.stringify(c.log.filter((n) => (n.prop || "") === cur).slice(0, 5).map((n) => n.text.slice(0, 500)))}`, { onText: ({ text }) => { draft.value = text; } });
+        draft.value = r.text; useDraft.hidden = false;
+      } catch (e) { draft.value = e && e.code === "not_granted" ? "Claude isn't allowed on this page for you." : "Couldn't do that right now. Try again."; }
+      b.disabled = false;
+    };
+    const lang = () => LANG === "fr" ? "Québec French" : "Canadian English";
+    const tidy = el("button", "btn", "Tidy up"); tidy.type = "button"; tidy.addEventListener("click", () => run(`Turn this rough (possibly dictated) note into clear notes with short headings and a list of next steps. Fix obvious dictation mistakes. Write in ${lang()}.`, tidy));
+    const tr = el("button", "btn", LANG === "fr" ? "Translate to English" : "Translate to French"); tr.type = "button";
+    tr.addEventListener("click", () => run(`Translate this note into ${LANG === "fr" ? "Canadian English" : "Québec French"}, keeping real estate terms correct (e.g. promesse d'achat, déclarations du vendeur). Output only the translation.`, tr));
+    const mail = el("button", "btn ghost", "Draft a follow-up email"); mail.type = "button"; mail.addEventListener("click", () => run(`Write a short, warm follow-up email from the broker to the client based on this note. Sign as [Your name]. Write in ${lang()}.`, mail));
+    row.append(tidy, tr, mail);
+  });
+  // list
+  const q = el("input", "nsearch"); q.type = "search"; q.placeholder = "Search these notes"; q.setAttribute("aria-label", "Search these notes");
+  const list = el("div", "notes");
+  const drawList = () => {
+    ta.value = store.get(dk()) || "";
+    list.replaceChildren();
+    const needle = q.value.trim().toLowerCase();
+    let items = c.log.map((n, i) => ({ n, i })).filter(({ n }) => (n.prop || "") === cur);
+    if (!cur) (c.visits || []).forEach((x) => items.push({ n: { at: x.at, text: (x.address ? x.address + ": " : "") + x.text }, i: -1 }));
+    if (needle) items = items.filter(({ n }) => n.text.toLowerCase().includes(needle));
+    items.sort((a, b) => String(b.n.at).localeCompare(String(a.n.at)));
+    if (!items.length) { list.append(el("p", "sub", needle ? "No note matches." : "No notes here yet.")); return; }
+    items.forEach(({ n, i }) => {
+      const it = el("div", "note"); const top = el("div", "notetop"); top.append(el("small", null, String(n.at).slice(0, 16).replace("T", " ")));
+      if (i >= 0) {
+        const props = propsOf(c);
+        if (props.length) { const mv = el("select", "notemove"); mv.setAttribute("aria-label", "Move to");
+          [["", "General"], ...props.map((p) => [p.id, p.address])].forEach(([k, l]) => { const o = el("option", null, l); o.value = k; mv.append(o); }); mv.value = n.prop || "";
+          mv.addEventListener("change", () => { n.prop = mv.value; save(); drawBar(); drawList(); }); top.append(mv); }
+        const ed = el("button", "linkbtn", "Edit"); ed.type = "button";
+        ed.addEventListener("click", () => { const box = el("textarea", "aitext"); box.rows = 4; box.value = n.text; const ok = el("button", "btn primary", "Save"); ok.type = "button";
+          ok.addEventListener("click", () => { n.text = box.value.trim() || n.text; save(); drawList(); }); p.replaceWith(box); ed.replaceWith(ok); box.focus(); });
+        const rm = el("button", "linkbtn", "Delete"); rm.type = "button";
+        rm.addEventListener("click", () => { if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = "Click again to delete"; return; } c.log.splice(i, 1); save(); drawBar(); drawList(); });
+        top.append(ed, rm);
+      }
+      const p = el("p", null, n.text); it.append(top, p); list.append(it);
+    });
+  };
+  q.addEventListener("input", drawList);
+  drawBar();
+  wrap.append(bar, ta, row, noMic, draft, useDraft, el("h3", "nhead", "Saved notes"), q, list);
+  drawList();
+  return wrap;
+}
+function renderNotes() {
+  Clients.sync(); Clients.list.forEach(fileOf);
+  const v = $("#v-notes");
+  const head = el("div", "pagehead"); head.append(el("h1", null, "Notes"), el("p", "explain", "Pick the client, then the property. Record a voice note or type it."));
+  let curC = store.get("noteClient"); if (!Clients.get(curC)) curC = Clients.list[0] ? Clients.list[0].id : null;
+  const side = el("aside", "nclients");
+  const mk = newFileForm((c) => { store.set("noteClient", c.id); renderNotes(); });
+  // on phones, a menu instead of the list
+  const pick = el("select", "nclientpick"); pick.setAttribute("aria-label", "Client");
+  Clients.list.forEach((c) => { const o = el("option", null, c.name); o.value = c.id; pick.append(o); }); if (curC) pick.value = curC;
+  pick.addEventListener("change", () => { store.set("noteClient", pick.value); renderNotes(); });
+  Clients.list.forEach((c) => {
+    const b = el("button", "citem" + (c.id === curC ? " on" : "")); b.type = "button";
+    b.dataset.id = c.id; b.append(el("span", "cav", c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()), el("span", "cnm", c.name), el("small", null, `${(c.log || []).length} notes · ${propsOf(c).length} properties`));
+    b.addEventListener("click", () => { store.set("noteClient", c.id); renderNotes(); }); side.append(b);
+  });
+  const main = el("div", "nmain");
+  const c = curC ? Clients.get(curC) : null;
+  if (!c) main.append(el("div", "empty", "Add your first client to start taking notes."));
+  else {
+    const h = el("div", "nmhead"); h.append(el("h2", null, c.name)); const fl = el("a", "btn ghost", "Open the file"); fl.href = "#" + fileHash(c); h.append(fl);
+    main.append(h, notesBox(c, { onChange: () => { const sm = side.querySelector(`.citem[data-id="${c.id}"] small`); if (sm) sm.textContent = `${c.log.length} notes · ${propsOf(c).length} properties`; } }));
+  }
+  const grid = el("div", "nlayout"); grid.append(side, main);
+  v.replaceChildren(head, mk, Clients.list.length ? pick : el("span"), grid);
 }
 
 /* ---- wiring ---- */
