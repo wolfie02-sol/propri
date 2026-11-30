@@ -440,6 +440,58 @@ details.acc[open] > summary::after { transform: rotate(-135deg); }
 .seg.small button { min-height: 32px; min-width: 44px; }
 .minrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .checkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 14px; }
+/* ---- transaction files ---- */
+.pagehead { margin-bottom: 14px; }
+.newfile { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.newfile input { flex: 1 1 220px; min-height: 44px; }
+.newfile input, .dladd input { background: var(--bg); color: var(--text); border: 1px solid var(--line2); border-radius: 999px; min-height: 40px; padding: 8px 16px; font: inherit; }
+.newfile input:focus, .dladd input:focus { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+.lcta .explain { color: rgba(255, 255, 255, .85); margin: -10px auto 20px; }
+.newfile select { min-height: 44px; }
+.dlist { display: grid; gap: 6px; margin: 6px 0 10px; }
+.dl { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--text); text-decoration: none; }
+a.dl:hover { border-color: var(--accent); }
+.dl .dlwhen { display: grid; min-width: 112px; }
+.dl .dlwhen small, .dl .dlwhat small { color: var(--muted); font-size: 12.5px; }
+.dl .dlwhat { display: grid; flex: 1; min-width: 0; }
+.dl.soon { border-color: #f59e0b; background: #fffbeb; }
+.dl.soon .dlwhen small { color: #b45309; font-weight: 600; }
+.dl.late { border-color: #ef4444; background: #fef2f2; }
+.dl.late .dlwhen small { color: #b91c1c; font-weight: 600; }
+.dl.done { opacity: .6; }
+.dl.done .dlwhat b { text-decoration: line-through; }
+.dladd { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.dladd input:first-child { flex: 1 1 200px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.fstage h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+.fcard { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--text); text-decoration: none; margin-bottom: 8px; }
+.fcard:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(15, 118, 110, .08); }
+.fcard .ftext { display: grid; gap: 2px; min-width: 0; }
+.fcard .ftext small { color: var(--muted); }
+.fnext { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.fnext.soon { color: #b45309; } .fnext.late { color: #b91c1c; }
+.backlink { display: inline-block; margin-bottom: 10px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.fhead { display: grid; gap: 10px; margin-bottom: 14px; }
+.fhead .fname { font-family: inherit; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--text); border: 1px solid transparent; border-radius: 10px; padding: 4px 8px; margin-left: -8px; background: transparent; width: 100%; }
+.fhead .fname:hover, .fhead .fname:focus { border-color: var(--line2); background: #fff; }
+.fhead select, .newfile select { appearance: none; -webkit-appearance: none; min-height: 40px; padding: 6px 34px 6px 14px; border: 1px solid var(--line2); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat; font: inherit; font-weight: 500; color: var(--text); cursor: pointer; }
+.frow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; }
+.stg { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.stg[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.docitem { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; background: #fff; }
+.docitem summary { cursor: pointer; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.docitem summary small { color: var(--muted); }
+.notes { display: grid; gap: 8px; margin-top: 12px; }
+.note { border-left: 3px solid var(--accent-soft); padding: 4px 10px; }
+.note small { color: var(--muted); }
+.note p { margin: 2px 0; white-space: pre-wrap; }
+ul.plain { padding-left: 18px; }
+.toolbar { margin-bottom: 12px; }
+.heropeek .pk-dl { display: grid; gap: 6px; margin: 10px 0; }
+.heropeek .pk-dl .dl { padding: 7px 10px; }
+.heropeek .pk-dl .dlwhen { display: flex; justify-content: space-between; width: 100%; }
+@media (max-width: 600px) { .dl { flex-wrap: wrap; } .dl .dlwhat { flex: 1 1 150px; } .dl .linkbtn { margin-left: auto; } .dl .dlwhen { min-width: 92px; } .fhead .fname { font-size: 22px; } }
 #s-types { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #s-listonly .linkbtn { display: inline-block; margin-left: 6px; }
 .checkgrid .check1 { min-height: 36px; color: var(--text); cursor: pointer; }
@@ -906,13 +958,11 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
       Propri
     </a>
     <nav class="tabs" aria-label="Sections">
-      <a href="#home" data-tab="home">Research</a>
-      <a href="#search" data-tab="search">Find properties</a>
-      <a href="#map" data-tab="map">Map</a>
-      <a href="#market" data-tab="market">Market</a>
-      <a href="#listings" data-tab="listings" data-for="broker investor">Listings</a>
-      <a href="#clients" data-tab="clients">Clients <span class="navcnt" id="clientcount"></span></a>
-      <a href="#compare" data-tab="compare" data-for="broker investor">Compare <span id="cmpcount"></span></a>
+      <a href="#files" data-tab="files">Files <span class="navcnt" id="clientcount"></span></a>
+      <a href="#documents" data-tab="documents">Documents</a>
+      <a href="#tools" data-tab="tools">Calculators</a>
+      <a href="#listings" data-tab="listings">Listings</a>
+      <a href="#compare" data-tab="compare" hidden>Compare <span id="cmpcount"></span></a>
       <a href="#how" data-tab="how">How it works</a>
     </nav>
     <a class="btn primary signin" id="signinbtn" href="#login">Sign in</a>
@@ -926,77 +976,51 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
   <section id="v-landing" data-view="landing" hidden>
     <div class="heroband land">
       <div class="lhero">
-        <p class="eyebrow"><span class="dot"></span>Every residential building in Montreal</p>
-        <h1>Know any Montreal property <span class="grad">before you buy it.</span></h1>
-        <p class="lead">Propri pulls the city's roll, tax bills, permits, lead tests, bed bugs, fires, flood zones, transit and rents into one clear report for 239,000 buildings, then helps you find the ones worth a closer look.</p>
+        <p class="eyebrow"><span class="dot"></span>For Quebec real estate brokers</p>
+        <h1>Every deal in one place, <span class="grad">every deadline on time.</span></h1>
+        <p class="lead">Propri keeps a file for each client. It reads your promises to purchase and seller's declarations, tracks every condition deadline, takes your notes by voice and runs the numbers your clients ask about.</p>
         <div class="lctas">
           <a class="btn primary big" href="#login">Get started <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn big" href="#map">Explore the map</a>
+          <a class="btn big" href="#how">How it works</a>
         </div>
-        <ul class="trust"><li>Free public data</li><li>Updated with the 2026 roll</li><li>Works on any device</li></ul>
+        <ul class="trust"><li>Made for Quebec's forms and rules</li><li>French and English</li><li>Private to your account</li></ul>
       </div>
-      <a class="heropeek" href="#a-6244-papineau" aria-label="Example report: 6244 avenue Papineau">
-      <span class="pk-top"><span class="pk-tag">Example report</span><span class="pk-arrow" aria-hidden="true">→</span></span>
-      <b class="pk-addr">6244 avenue Papineau</b>
-      <span class="pk-sub">Triplex · Rosemont–La Petite-Patrie · built 1922</span>
-      <span class="pk-grid">
-        <span><small>City valuation</small><b>$435,867</b></span>
-        <span><small>2022→25</small><b class="good-t">+34%</b></span>
-        <span><small>vs neighbours</small><b class="good-t">−46%</b></span>
-        <span><small>Walk access</small><b>57/100</b></span>
-      </span>
-      <span class="pk-flags"><span class="pill2 good">Value-add candidate</span><span class="pill2 bad">Lead service line</span></span>
+      <a class="heropeek" href="#login" aria-label="Example file">
+      <span class="pk-top"><span class="pk-tag">Example file</span><span class="pk-arrow" aria-hidden="true">→</span></span>
+      <b class="pk-addr">Marie Tremblay · buyer</b>
+      <span class="pk-sub">Triplex · rue Bélanger · offer accepted</span>
+      <span class="pk-dl"><span class="dl soon"><span class="dlwhen"><b>Inspection</b><small>In 2 days</small></span></span><span class="dl"><span class="dlwhen"><b>Financing</b><small>In 9 days</small></span></span><span class="dl"><span class="dlwhen"><b>Deed of sale</b><small>In 34 days</small></span></span></span>
+      <span class="pk-flags"><span class="pill2 bad">Seller doesn't know about pyrite</span><span class="pill2 good">Dates checked</span></span>
     </a>
       <div class="herostreet" id="landstreet"></div>
     </div>
 
-    <div class="numstrip">
-      <div><b>239K</b><span>residential buildings</span></div>
-      <div><b>40+</b><span>public data sets joined</span></div>
-      <div><b>144K</b><span>parking signs mapped</span></div>
-      <div><b>19</b><span>boroughs compared</span></div>
-    </div>
-
-    <section class="lsec">
-      <p class="kicker">Who it's for</p>
-      <h2>One tool, three ways to use it.</h2>
-      <div class="bento audience">
-        <a class="bcard" href="#login" data-ic="home" data-tone="teal"><b>Buyers and owners</b><span>Look up any home before you buy or sell: value history, risks, schools, safety, what's around, what it costs and what you can afford.</span></a>
-        <a class="bcard" href="#login" data-ic="key" data-tone="sky"><b>Real estate brokers</b><span>Client files, brochures and seller presentations, due diligence dossiers, prospecting, rent-increase notices and a second look at your forms.</span></a>
-        <a class="bcard" href="#login" data-ic="chart" data-tone="brick"><b>Investors</b><span>Underwrite plexes in minutes: cash flow, stress tests, real rents, build potential, and the rent increases for the buildings you own.</span></a>
-      </div>
-    </section>
-
     <section class="lsec">
       <p class="kicker">What you can do</p>
-      <h2>Research, filter, map and run the numbers, in one place.</h2>
+      <h2>The paperwork, the dates and the numbers, handled.</h2>
       <div class="bento">
-        <a class="bcard big" href="#home" data-ic="file" data-tone="teal"><b>Property reports</b><span>Type an address and get its value history, taxes, permits, lead pipes, risks, walking distances, transit and the buildings it compares to.</span></a>
-        <a class="bcard" href="#search" data-ic="search" data-tone="sky"><b>Find properties</b><span>Centris-style filters on every building: type, size, year, lot, price per unit, distance to the metro and more.</span></a>
-        <a class="bcard" href="#map" data-ic="map" data-tone="green"><b>Live map</b><span>Every street and building, coloured by value, growth, tree cover, heat or risk.</span></a>
-        <a class="bcard" href="#market" data-ic="chart" data-tone="sun"><b>Market by borough</b><span>Scorecards for all 19 boroughs: growth, value per unit, walkability, rents and vacancy.</span></a>
-        <a class="bcard" href="#listings" data-ic="receipt" data-tone="brick"><b>Deal analysis</b><span>Cash flow, cap rate, financing, offers and a 5-year outlook for any listing.</span></a>
-        <a class="bcard" href="#home" data-ic="shield" data-tone="brick"><b>Red flags first</b><span>Bed bugs, fire calls, salubrity files, flood zones and contaminated land, before you visit.</span></a>
+        <a class="bcard big" href="#files" data-ic="file" data-tone="teal"><b>A file for every client</b><span>The property, the documents, the deadlines, your notes and the numbers, together. See where every deal stands at a glance.</span></a>
+        <a class="bcard" href="#documents" data-ic="shield" data-tone="brick"><b>Document check</b><span>Drop in a promise to purchase or a seller's declaration: every date and delay, what doesn't add up, and the answers to follow up.</span></a>
+        <a class="bcard" href="#files" data-ic="calendar" data-tone="sky"><b>Deadlines</b><span>Conditions, documents, the deed and occupancy, pulled from your forms, with reminders in your own calendar.</span></a>
+        <a class="bcard" href="#files" data-ic="mic" data-tone="green"><b>Notes by voice</b><span>Dictate after a visit or a call. Claude tidies it up and drafts the follow-up email.</span></a>
+        <a class="bcard" href="#tools" data-ic="receipt" data-tone="sun"><b>Calculators</b><span>Welcome tax and closing costs, what a client can afford, rent increases (TAL) and your commission.</span></a>
+        <a class="bcard" href="#listings" data-ic="chart" data-tone="brick"><b>Listing analysis</b><span>Paste a listing for cash flow, financing and a client-ready brochure, with the city's records on the address.</span></a>
       </div>
     </section>
 
     <section class="lsec">
       <p class="kicker">How it works</p>
-      <h2>From an address to a decision in three steps.</h2>
+      <h2>Three steps, then it keeps up for you.</h2>
       <ol class="steps">
-        <li><span class="sn">1</span><b>Type an address</b><span>Or set filters to find buildings that match what you're after.</span></li>
-        <li><span class="sn">2</span><b>Read the report</b><span>Everything the public record knows, with what stands out flagged at the top.</span></li>
-        <li><span class="sn">3</span><b>Compare and decide</b><span>Line it up against its neighbours and run the numbers on a listing.</span></li>
+        <li><span class="sn">1</span><b>Open a file</b><span>Type your client's name. Add the property when you have one.</span></li>
+        <li><span class="sn">2</span><b>Drop in the documents</b><span>Propri finds every date, checks they make sense and flags what to follow up.</span></li>
+        <li><span class="sn">3</span><b>Stay ahead</b><span>Deadlines, notes and numbers in one place, on your phone or your computer.</span></li>
       </ol>
     </section>
 
-    <section class="lsec">
-      <p class="kicker">Where the data comes from</p>
-      <div class="sources"><span>City of Montreal open data</span><span>Quebec government</span><span>CMHC rental survey</span><span>STM transit</span><span>Flood zones (BDZI)</span><span>Contaminated land registry</span><span>Bixi</span></div>
-    </section>
-
     <section class="lcta">
-      <h2>Start with an address.</h2>
+      <h2>Check any Montreal address.</h2>
+      <p class="explain">Lead pipes, permits, flood zones, bed bugs and valuation history from the city's records.</p>
       <form class="bigsearch" id="landform" role="search" autocomplete="off">
         <label for="landq" class="sr">Address</label>
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1013,6 +1037,10 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
 
   <!-- CLIENTS -->
   <section id="v-clients" class="page" data-view="clients" hidden></section>
+  <section id="v-files" class="page" data-view="files" hidden></section>
+  <section id="v-file" class="page" data-view="file" hidden></section>
+  <section id="v-documents" class="page" data-view="documents" hidden></section>
+  <section id="v-tools" class="page" data-view="tools" hidden></section>
 
   <!-- RESEARCH HOME -->
   <section id="v-home" class="page" data-view="home" hidden>
@@ -1293,7 +1321,8 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
   <!-- HOW -->
   <section id="v-how" class="page" data-view="how" hidden>
     <h1>How it works</h1>
-    <p class="explain">Every number on this site comes from public data, the listing itself, or an assumption you can change.</p>
+    <p class="explain">Propri is a workspace for brokers: a file per client, with document checks, deadlines, notes and calculators. Every number comes from your documents, public data or an assumption you can change.</p>
+    <div class="panel privacy"><h2>Your files are private</h2><p>Files, deadlines and notes are saved to your own account: nobody else can see them, not even teammates. From the documents you check, Propri keeps only what it found (dates and points to review), never the document itself. Your files hold your clients' personal information: tell them you use these tools, as Quebec's privacy law (Law 25) expects, and delete a file once you no longer need it. The document check is a second look, not legal advice: you stay responsible for your forms under OACIQ rules.</p></div>
     <div class="panel privacy"><h2>Your listings stay yours</h2><p>Listings you paste, import or drop in as PDFs stay in your own account: teammates can't see them, and Propri keeps only the numbers it needs (price, units, rents, taxes) and the warning signs it found, not the listing's description or photos. Photos you add stay in your browser. Your clients, visit notes and closed sales are private to you too. What your team shares: saved searches, the rent log (rents you've seen, never tenants' names) and, only if you choose, Propri's numbers for a listing. Everything else on the site is public government data.</p></div>
     <div class="how">
       <div class="panel"><h2>The agents</h2><ol>
@@ -2217,18 +2246,23 @@ function renderMarket() {
 function currentView() { const v = document.querySelector("[data-view]:not([hidden])"); return v ? v.dataset.view : "listings"; }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  let view = !h || h === "welcome" ? "landing" : h === "home" ? "home" : h === "login" ? "login" : ["compare", "market", "how", "search", "map", "listings", "clients"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
+  if (["home", "search", "market", "clients"].includes(h)) { location.replace("#files"); return; }
+  let view = !h || h === "welcome" ? "landing" : h === "login" ? "login" : /^file-/.test(h) ? "file" : ["compare", "how", "map", "listings", "files", "documents", "tools"].includes(h) ? h : parseAddrHash(h) ? "report" : byId(h) ? "detail" : "home";
   if (!Profile.role && !PUBLIC_VIEWS.includes(view)) { afterLogin = h; view = "login"; }
   const prev = currentView();
   document.querySelectorAll("[data-view]").forEach((s) => { s.hidden = s.dataset.view !== view; });
   if (view === "login") { renderLogin(); scrollTo(0, 0); }
-  const tab = view === "detail" ? "listings" : view === "report" ? "home" : view;
+  const tab = view === "detail" || view === "compare" ? "listings" : view === "report" || view === "file" || view === "map" ? "files" : view;
   document.querySelectorAll("nav.tabs a").forEach((a) => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (view === "detail") { renderDetail(h); scrollTo(0, 0); $("#v-detail").focus({ preventScroll: true }); }
   if (view === "report") renderReport(h);
   if (view === "home") renderHome();
   if (view === "landing") renderLanding();
   if (view === "clients") renderClients();
+  if (view === "files") renderFiles();
+  if (view === "file") { renderFile(h.slice(5)); scrollTo(0, 0); }
+  if (view === "documents") renderDocuments();
+  if (view === "tools") renderTools();
   if (view === "compare") { renderCompare(); scrollTo(0, 0); }
   if (view === "market") { renderRentLog(); renderSales(); }
   if (view === "search") initSearch();
@@ -4234,6 +4268,7 @@ const ICONS = {
   tree: '<path d="M12 22v-6M7 16h10l-3-4h2l-4-6-4 6h2z"/>',
   tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   receipt: '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
 };
 const icon = (n) => IC(ICONS[n] || ICONS.spark);
@@ -4581,8 +4616,9 @@ async function checkClient(c) {
   return alerts;
 }
 function updateClientBadge() {
-  const n = Clients.list.reduce((a, c) => a + (c.alerts ? c.alerts.length : 0) + c.searches.reduce((x, s) => x + (s.fresh || 0), 0), 0);
-  const b = $("#clientcount"); if (b) { b.textContent = n ? String(n) : ""; b.setAttribute("aria-label", n ? `${n} updates` : ""); }
+  const t = new Date(); t.setDate(t.getDate() + 3); const lim = t.toISOString().slice(0, 10);
+  const n = Clients.list.reduce((a, c) => a + (c.deadlines || []).filter((x) => !x.done && x.date && x.date <= lim).length, 0);
+  const b = $("#clientcount"); if (b) { b.textContent = n ? String(n) : ""; b.setAttribute("aria-label", n ? `${n} deadlines in the next 3 days or overdue` : ""); }
 }
 /* add the current property, listing or search to a client */
 function clientPicker(label, onPick) {
@@ -5889,7 +5925,7 @@ function docChecks(d) {
   (d.missing || []).forEach((m) => out.push([1, `Possibly missing: ${m}`]));
   return out.sort((a, b) => b[0] - a[0]);
 }
-function renderDocCheck(box) {
+function renderDocCheck(box, onDone) {
   const wrap = el("div", "docwrap");
   const dz = el("div", "pdfdrop"); dz.tabIndex = 0; dz.setAttribute("role", "button"); dz.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>';
   dz.append(el("span", null, "Drop a draft Promise to Purchase, Seller's Declaration or inspection report (PDF), or paste its text below"));
@@ -5938,6 +5974,7 @@ function renderDocCheck(box) {
       ask.disabled = false; });
     parts.push(ask, dr);
     out.replaceChildren(...parts);
+    if (onDone) try { onDone(d, checks, out); } catch {}
   });
   wrap.append(el("p", "explain", "A second pair of eyes before you send a form: Propri finds every date and delay, checks they make sense together (financing and inspection before the deed, no weekends or holidays, nothing already past), lists the Seller's Declaration answers that need follow-up, and compares them with the city's records for the address."), dz, ta, go, priv, out);
   box.replaceChildren(wrap);
@@ -5991,7 +6028,7 @@ const ROLE_PANELS = {
 };
 const Profile = {
   data: store.get("profile") || null, me: null,
-  get role() { return this.data && this.data.role; },
+  get role() { return this.data && this.data.role ? "broker" : null; },  // Propri is for brokers; older profiles become broker profiles
   async load() {
     const c = await capReady;
     try { const u = window.claude && window.claude.use ? await window.claude.use("user") : null; if (u) { const m = await u.me(); this.me = m && (m.name || m.id) ? m : null; } } catch {}
@@ -6020,33 +6057,284 @@ const PUBLIC_VIEWS = ["landing", "how", "login"];
 let afterLogin = null;
 function renderLogin() {
   const v = $("#v-login"), who = Profile.me && Profile.me.name, d = Profile.data || {};
-  let role = d.role || null;
   const head = el("div", "loginhead"); head.append(el("p", "eyebrow", ""), el("h1", null, Profile.role ? "Your profile" : "Sign in to Propri"));
-  head.firstChild.append(el("span", "dot"), "Welcome");
-  head.append(el("p", "explain", who ? `You're signed in with your Claude account as ${who}. Choose how you'll use Propri; you can change it any time.` : "Choose how you'll use Propri. Your profile is saved privately to your account and you can change it any time."));
-  const cards = el("div", "rolecards"); cards.setAttribute("role", "radiogroup"); cards.setAttribute("aria-label", "How you'll use Propri");
-  const extra = el("div", "loginextra");
+  head.firstChild.append(el("span", "dot"), "For Quebec real estate brokers");
+  head.append(el("p", "explain", who ? `You're signed in with your Claude account as ${who}. Add your agency details: they go on the brochures and reports you give clients.` : "Add your details: they go on the brochures and reports you give clients. Your files are saved privately to your account."));
   const fld = (id, label, val, type = "text", ac = "") => { const l = el("label", null, label); const i = el("input"); i.id = id; i.type = type; i.value = val || ""; if (ac) i.autocomplete = ac; l.append(i); return l; };
-  const nameF = fld("lg-name", "Your name", d.name || who || "", "text", "name");
-  const brokerF = el("div", "formgrid"); brokerF.append(fld("lg-agency", "Agency", d.agency || Broker.get().agency || "", "text", "organization"), fld("lg-phone", "Phone", d.phone || Broker.get().phone || "", "tel", "tel"));
-  const showExtra = () => { extra.replaceChildren(nameF); if (role === "broker") extra.append(brokerF, el("p", "hint", "Your agency and phone go on client brochures and reports.")); go.disabled = !role; };
-  Object.entries(ROLES).forEach(([k, R2]) => {
-    const c = el("button", "rolecard" + (k === role ? " on" : "")); c.type = "button"; c.setAttribute("role", "radio"); c.setAttribute("aria-checked", String(k === role));
-    c.append(badge(R2.ic, R2.tone), el("b", null, R2.label), el("span", null, R2.blurb));
-    c.addEventListener("click", () => { role = k; cards.querySelectorAll(".rolecard").forEach((o) => { o.classList.toggle("on", o === c); o.setAttribute("aria-checked", String(o === c)); }); showExtra(); });
-    cards.append(c);
-  });
+  const form = el("div", "formgrid loginextra");
+  form.append(fld("lg-name", "Your name", d.name || who || "", "text", "name"), fld("lg-agency", "Agency", d.agency || Broker.get().agency || "", "text", "organization"), fld("lg-phone", "Phone", d.phone || Broker.get().phone || "", "tel", "tel"));
   const go = el("button", "btn primary big", Profile.role ? "Save" : "Continue"); go.type = "button";
   go.addEventListener("click", () => {
-    if (!role) return;
-    Profile.save({ role, name: $("#lg-name").value.trim(), agency: role === "broker" ? ($("#lg-agency") || {}).value || "" : "", phone: role === "broker" ? ($("#lg-phone") || {}).value || "" : "" });
-    const to = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "home"; afterLogin = null; location.hash = to;
+    Profile.save({ role: "broker", name: $("#lg-name").value.trim(), agency: $("#lg-agency").value.trim(), phone: $("#lg-phone").value.trim() });
+    const to = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "files"; afterLogin = null; location.hash = to;
   });
   const acts = el("div", "lctas"); acts.append(go);
   if (Profile.role) { const so = el("button", "btn ghost", "Sign out of this browser"); so.type = "button"; so.addEventListener("click", () => { Profile.signOut(); location.hash = ""; }); acts.append(so); }
-  const note = el("p", "hint", "Propri runs inside claude.ai, so it uses your Claude account instead of a separate password. Brokers' listings, clients and notes stay private to each account.");
-  showExtra();
-  v.replaceChildren(head, cards, extra, acts, note);
+  const note = el("p", "hint", "Propri runs inside claude.ai, so it uses your Claude account instead of a separate password. Your files, notes and listings stay private to your account.");
+  v.replaceChildren(head, form, acts, note);
+}
+
+
+/* ==== transaction files: one per client or deal (stored with the client list, private to the broker) ==== */
+const STAGES = [["search", "Searching"], ["offer", "Offer"], ["conditions", "Conditions"], ["closing", "Closing"], ["done", "Closed"]];
+const SIDES = [["buyer", "Buyer"], ["seller", "Seller"], ["landlord", "Landlord"], ["tenant", "Tenant"]];
+const nowLocal = () => { const d = new Date(); return todayISO() + "T" + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function fileOf(c) { c.deadlines = c.deadlines || []; c.docs = c.docs || []; c.log = c.log || []; c.stage = c.stage || "search"; c.side = c.side || "buyer"; return c; }
+const daysTo = (d) => Math.round((new Date(d + "T12:00:00") - new Date(todayISO() + "T12:00:00")) / 864e5);
+function dueLabel(d) { const n = daysTo(d); return n < 0 ? `${-n} day${n < -1 ? "s" : ""} late` : n === 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; }
+function dueCls(d, done) { if (done) return "done"; const n = daysTo(d); return n < 0 ? "late" : n <= 3 ? "soon" : ""; }
+function fmtDate(d) { try { return new Date(d + "T12:00:00").toLocaleDateString(LANG === "fr" ? "fr-CA" : "en-CA", { weekday: "short", month: "short", day: "numeric" }); } catch { return d; } }
+function openDeadlines() {
+  const out = [];
+  Clients.list.forEach((c) => (c.deadlines || []).forEach((x) => { if (!x.done && x.date) out.push({ c, x }); }));
+  return out.sort((a, b) => a.x.date.localeCompare(b.x.date));
+}
+function fileHash(c) { return "file-" + c.id; }
+function deadlineRow(c, x, withClient) {
+  const row = el(withClient ? "a" : "div", "dl " + dueCls(x.date, x.done));
+  if (withClient) row.href = "#" + fileHash(c);
+  const when = el("span", "dlwhen"); when.append(el("b", null, fmtDate(x.date)), el("small", null, x.done ? "Done" : dueLabel(x.date)));
+  const what = el("span", "dlwhat"); what.append(el("b", null, x.label)); if (withClient) what.append(el("small", null, c.name + (c.address ? " · " + c.address : "")));
+  else if (x.src) what.append(el("small", null, x.src));
+  row.append(when, what);
+  return row;
+}
+function icsFor(items) {
+  const esc2 = (s) => String(s || "").replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Propri//Deadlines//EN", "CALSCALE:GREGORIAN"];
+  items.forEach(({ c, x }) => {
+    const d = x.date.replace(/-/g, ""), n = new Date(x.date + "T12:00:00"); n.setDate(n.getDate() + 1);
+    const d2 = `${n.getFullYear()}${String(n.getMonth() + 1).padStart(2, "0")}${String(n.getDate()).padStart(2, "0")}`;
+    lines.push("BEGIN:VEVENT", `UID:${c.id}-${x.id}@propri`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`,
+      `SUMMARY:${esc2(x.label + " · " + c.name)}`, `DESCRIPTION:${esc2((c.address || "") + (x.src ? "\n" + x.src : ""))}`,
+      "BEGIN:VALARM", "TRIGGER:-P2D", "ACTION:DISPLAY", `DESCRIPTION:${esc2(x.label)}`, "END:VALARM", "END:VEVENT");
+  });
+  lines.push("END:VCALENDAR"); return lines.join("\r\n");
+}
+function newFileForm(onMade) {
+  const f = el("form", "newfile");
+  const ni = el("input"); ni.placeholder = "Client's name"; ni.setAttribute("aria-label", "Client's name"); ni.autocomplete = "off";
+  const sd = el("select"); sd.setAttribute("aria-label", "Your client is the"); SIDES.forEach(([k, l]) => { const o = el("option", null, l); o.value = k; sd.append(o); });
+  const b = el("button", "btn primary", "New file"); b.type = "submit";
+  f.append(ni, sd, b);
+  f.addEventListener("submit", (e) => { e.preventDefault(); const nm = ni.value.trim(); if (!nm) { ni.focus(); return; } const c = fileOf(newClient(nm)); c.side = sd.value; Clients.save(c); onMade ? onMade(c) : (location.hash = fileHash(c)); });
+  return f;
+}
+function renderFiles() {
+  Clients.sync(); Clients.list.forEach(fileOf);
+  const v = $("#v-files");
+  const head = el("div", "pagehead"); head.append(el("h1", null, "Your files"), el("p", "explain", "One file per client or deal: the property, the documents, every deadline, your notes and the numbers."));
+  const parts = [head, newFileForm()];
+  const dl = openDeadlines(), soon = dl.filter(({ x }) => daysTo(x.date) <= 14);
+  const ag = panel("Coming up", dl.length ? "Overdue and the next 14 days, across all your files." : null, true); ag.classList.add("agenda");
+  if (!dl.length) ag.append(el("p", "sub", "No deadlines yet. Open a file and drop in the promise to purchase: Propri finds every date for you."));
+  else if (!soon.length) ag.append(el("p", "sub", `Nothing in the next 14 days. Next: ${dl[0].x.label}, ${fmtDate(dl[0].x.date)} (${dl[0].c.name}).`));
+  else { const l = el("div", "dlist"); soon.forEach(({ c, x }) => l.append(deadlineRow(c, x, true))); ag.append(l); }
+  if (dl.length) { const ics = el("button", "btn ghost", "Add all to my calendar (.ics)"); ics.type = "button"; ics.hidden = true; capReady.then((cp) => { ics.hidden = !cp.downloads; });
+    ics.addEventListener("click", () => offerDownload("propri-deadlines.ics", icsFor(dl), ics)); ag.append(ics); }
+  parts.push(ag);
+  const grid = el("div", "fgrid");
+  if (!Clients.list.length) grid.append(el("div", "empty", "No files yet. Type your client's name above to open the first one."));
+  STAGES.forEach(([sk, sl]) => {
+    const inStage = Clients.list.filter((c) => c.stage === sk); if (!inStage.length) return;
+    const col = el("section", "fstage"); col.append(el("h2", null, `${sl} (${inStage.length})`));
+    inStage.forEach((c) => {
+      const a = el("a", "fcard"); a.href = "#" + fileHash(c);
+      const next = (c.deadlines || []).filter((x) => !x.done && x.date).sort((p, q) => p.date.localeCompare(q.date))[0];
+      a.append(el("span", "cav", c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()));
+      const t = el("span", "ftext"); t.append(el("b", null, c.name), el("small", null, [(SIDES.find(([k]) => k === c.side) || [0, ""])[1], c.address].filter(Boolean).join(" · ")));
+      if (next) { const n = el("span", "fnext " + dueCls(next.date)); n.append(el("span", null, next.label), " · ", el("span", null, dueLabel(next.date))); t.append(n); }
+      a.append(t); col.append(a);
+    });
+    grid.append(col);
+  });
+  parts.push(grid);
+  v.replaceChildren(...parts);
+}
+function renderFile(id) {
+  const v = $("#v-file"), c0 = Clients.get(id);
+  if (!c0) { v.replaceChildren(el("div", "empty", "This file isn't here. It may have been deleted, or it's still loading."), Object.assign(el("a", "btn", "All files"), { href: "#files" })); Clients.sync(); return; }
+  const c = fileOf(c0), save = () => Clients.save(c);
+  const back = el("a", "backlink", "← All files"); back.href = "#files";
+  // header: name, side, stage
+  const head = el("div", "fhead");
+  const nm = el("input", "fname"); nm.value = c.name; nm.setAttribute("aria-label", "Client's name"); nm.addEventListener("change", () => { c.name = nm.value.trim() || c.name; save(); });
+  const sd = el("select"); sd.setAttribute("aria-label", "Your client is the"); SIDES.forEach(([k, l]) => { const o = el("option", null, l); o.value = k; sd.append(o); }); sd.value = c.side; sd.addEventListener("change", () => { c.side = sd.value; save(); });
+  const del = el("button", "btn ghost danger", "Delete file"); del.type = "button";
+  del.addEventListener("click", () => { if (del.dataset.sure) { Clients.remove(c); location.hash = "files"; } else { del.dataset.sure = "1"; del.textContent = "Click again to delete"; setTimeout(() => { del.textContent = "Delete file"; delete del.dataset.sure; }, 4000); } });
+  const hrow = el("div", "frow"); hrow.append(sd, del); head.append(nm, hrow);
+  const st = el("div", "stages"); st.setAttribute("role", "group"); st.setAttribute("aria-label", "Stage");
+  STAGES.forEach(([k, l]) => { const b = el("button", "stg", l); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", String(c.stage === k)); b.addEventListener("click", () => { c.stage = k; save(); st.querySelectorAll(".stg").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.k === k))); }); st.append(b); });
+  head.append(st);
+  // the client and the property
+  const info = panel("Client and property", null, true);
+  const g = el("div", "cinfo");
+  const inputs = {};
+  const fld = (k, label, ph, wide, area) => { const lb = el("label", wide ? "wide" : null, label); const i = el(area ? "textarea" : "input"); inputs[k] = i; if (area) i.rows = 3; i.value = c[k] || ""; if (ph) i.placeholder = ph; i.addEventListener("change", () => { c[k] = i.value.trim(); save(); if (k === "address") showAddr(); }); lb.append(i); g.append(lb); return i; };
+  fld("contact", "Phone or email"); fld("budget", "Budget or price", "e.g. 850 000");
+  fld("address", "Property address", "e.g. 6244 avenue Papineau", true); fld("listing", "Centris link or listing number", "", true);
+  fld("wants", "What they're looking for", "", true, true);
+  const addrLinks = el("div", "actions");
+  const showAddr = () => {
+    addrLinks.replaceChildren();
+    const pa = c.address ? parseAddress(c.address) : null;
+    if (pa) { const a = el("a", "btn", "Property report (city records)"); a.href = "#" + addrHash(pa.civic, streetKey(pa.street)); addrLinks.append(a); }
+    if (/^https:\/\/(www\.)?centris\.ca\//i.test(c.listing || "")) { const a = el("a", "btn ghost", "Open on Centris"); a.href = c.listing; a.target = "_blank"; a.rel = "noopener"; addrLinks.append(a); }
+    const an = el("a", "btn ghost", "Analyse a listing"); an.href = "#listings"; an.addEventListener("click", () => setTimeout(() => { try { openAdd(true); } catch {} }, 60)); addrLinks.append(an);
+    const tl = el("a", "btn ghost", "Calculators"); tl.href = "#tools"; addrLinks.append(tl);
+  };
+  showAddr(); info.append(g, addrLinks);
+  // deadlines
+  const dp = panel("Deadlines", "Conditions, documents, the deed and occupancy. Drop in the promise to purchase below and Propri fills these in.", true);
+  const dlist = el("div", "dlist");
+  const drawDl = () => {
+    dlist.replaceChildren();
+    if (!c.deadlines.length) dlist.append(el("p", "sub", "No deadlines yet."));
+    c.deadlines.slice().sort((p, q) => (p.date || "9").localeCompare(q.date || "9")).forEach((x) => {
+      const r = deadlineRow(c, x, false);
+      const cb = el("input"); cb.type = "checkbox"; cb.checked = !!x.done; cb.setAttribute("aria-label", "Done: " + x.label);
+      cb.addEventListener("change", () => { x.done = cb.checked; save(); drawDl(); });
+      const rm = el("button", "linkbtn", "Remove"); rm.type = "button"; rm.addEventListener("click", () => { c.deadlines = c.deadlines.filter((y) => y !== x); save(); drawDl(); });
+      r.prepend(cb); r.append(rm); dlist.append(r);
+    });
+  };
+  drawDl();
+  const add = el("form", "dladd");
+  const al = el("input"); al.placeholder = "e.g. Financing condition"; al.setAttribute("aria-label", "What is due");
+  const ad = el("input"); ad.type = "date"; ad.setAttribute("aria-label", "Date");
+  const ab = el("button", "btn", "Add"); ab.type = "submit"; add.append(al, ad, ab);
+  add.addEventListener("submit", (e) => { e.preventDefault(); if (!al.value.trim() || !ad.value) { (al.value.trim() ? ad : al).focus(); return; } c.deadlines.push({ id: Date.now().toString(36), label: al.value.trim(), date: ad.value }); al.value = ""; ad.value = ""; save(); drawDl(); });
+  const ics = el("button", "btn ghost", "Add to my calendar (.ics)"); ics.type = "button"; ics.hidden = true; capReady.then((cp) => { ics.hidden = !cp.downloads; });
+  ics.addEventListener("click", () => { const items = c.deadlines.filter((x) => !x.done && x.date).map((x) => ({ c, x })); if (items.length) offerDownload(`propri-${c.name.replace(/\W+/g, "-").toLowerCase()}.ics`, icsFor(items), ics); });
+  dp.append(dlist, add, ics);
+  // documents
+  const docp = panel("Documents", "Promise to purchase, counter-proposal, seller's declaration, inspection report. Propri keeps what it found (dates and points to review), not the document itself.", true);
+  const dhist = el("div", "dochist");
+  const drawDocs = () => {
+    dhist.replaceChildren();
+    c.docs.forEach((dd, i) => {
+      const det = el("details", "docitem"); const sm = el("summary");
+      sm.append(el("b", null, dd.title), el("small", null, `${dd.at} · ${dd.checks.length} point${dd.checks.length === 1 ? "" : "s"} to review`)); det.append(sm);
+      const ul = el("ul", "checks"); dd.checks.forEach(([sev, t]) => { const li = el("li", "sev" + sev); li.append(el("span", "sevtag", ["Note", "Check", "Issue", "Serious"][sev]), el("span", null, t)); ul.append(li); });
+      const rm = el("button", "linkbtn", "Remove from file"); rm.type = "button"; rm.addEventListener("click", () => { c.docs.splice(i, 1); save(); drawDocs(); });
+      det.append(ul, rm); dhist.append(det);
+    });
+  };
+  drawDocs();
+  const dbox = el("div");
+  renderDocCheck(dbox, (d, checks, out) => {
+    const title = ({ promise_to_purchase: "Promise to Purchase", sellers_declaration: "Seller's Declaration", inspection_report: "Inspection report" }[d.kind] || "Document");
+    c.docs.unshift({ title, at: todayISO(), checks: checks.map(([s, t]) => [s, String(t).slice(0, 400)]) });
+    if (!c.address && d.address) c.address = String(d.address).slice(0, 120);
+    if (!c.budget && d.price) c.budget = fmt.format(d.price);
+    const withDate = (d.dates || []).filter((x) => x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && !c.deadlines.some((y) => y.date === x.date && y.label === x.label));
+    save(); drawDocs(); inputs.address.value = c.address || ""; inputs.budget.value = c.budget || ""; showAddr();
+    if (withDate.length) {
+      const b = el("button", "btn primary", `Add ${withDate.length} date${withDate.length > 1 ? "s" : ""} to this file's deadlines`); b.type = "button";
+      b.addEventListener("click", () => { withDate.forEach((x, k) => c.deadlines.push({ id: Date.now().toString(36) + k, label: x.label, date: x.date, src: title + (x.quote ? ": " + String(x.quote).slice(0, 120) : "") })); save(); drawDl(); b.disabled = true; b.textContent = "Added to the deadlines"; });
+      out.prepend(b);
+    }
+  });
+  docp.append(dhist, dbox);
+  // notes
+  const np = panel("Notes", "Calls, visits and anything to remember. Type or dictate; Claude can tidy them up or draft the follow-up.", true);
+  const ta = el("textarea", "aitext"); ta.rows = 4; ta.placeholder = "e.g. Visited with the clients. Roof done 2019 per seller, basement humid. They want to offer around 840 if the inspection is clean.";
+  const dk = "note-draft:" + c.id; ta.value = store.get(dk) || ""; ta.addEventListener("input", () => store.set(dk, ta.value));
+  const row = el("div", "writerow");
+  const addN = el("button", "btn primary", "Add to the file"); addN.type = "button";
+  const nlist = el("div", "notes");
+  const drawNotes = () => {
+    nlist.replaceChildren();
+    const all = [...c.log.map((n, i) => ({ ...n, i })), ...(c.visits || []).map((x) => ({ at: x.at, text: (x.address ? x.address + ": " : "") + x.text, visit: true }))].sort((p, q) => String(q.at).localeCompare(String(p.at)));
+    if (!all.length) nlist.append(el("p", "sub", "No notes yet."));
+    all.forEach((n) => { const it = el("div", "note"); it.append(el("small", null, String(n.at).slice(0, 16).replace("T", " ")), el("p", null, n.text));
+      if (!n.visit) { const rm = el("button", "linkbtn", "Delete"); rm.type = "button"; rm.addEventListener("click", () => { c.log.splice(n.i, 1); save(); drawNotes(); }); it.append(rm); }
+      nlist.append(it); });
+  };
+  addN.addEventListener("click", () => { const t = ta.value.trim(); if (!t) { ta.focus(); return; } c.log.unshift({ at: nowLocal(), text: t.slice(0, 8000) }); ta.value = ""; store.set(dk, ""); save(); drawNotes(); });
+  row.append(micButton(ta), addN);
+  const draft = el("textarea", "aitext"); draft.rows = 8; draft.hidden = true; draft.setAttribute("aria-label", "Draft");
+  capReady.then((cap) => {
+    if (!cap.sample) return;
+    const ctx = () => JSON.stringify({ client: c.name, side: c.side, stage: c.stage, property: c.address, price: c.budget, looking_for: c.wants,
+      deadlines: c.deadlines.filter((x) => !x.done).map((x) => [x.label, x.date]), recent_notes: c.log.slice(0, 6).map((n) => n.text.slice(0, 600)) });
+    const run = async (task, b) => {
+      draft.hidden = false; draft.value = "Writing…"; b.disabled = true;
+      const lang = LANG === "fr" ? "Québec French" : "Canadian English";
+      try { const r = await cap.sample(`You assist a Quebec real estate broker. ${task}\nWrite in ${lang}. Use only what's given; mark anything uncertain "to confirm". No legal advice.\nNew note:\n"""${ta.value.slice(0, 6000)}"""\nFile (JSON): ${ctx()}`, { onText: ({ text }) => { draft.value = text; } }); draft.value = r.text; }
+      catch (e) { draft.value = e && e.code === "not_granted" ? "Claude isn't allowed on this page for you." : "Couldn't write that right now. Try again."; }
+      b.disabled = false;
+    };
+    const tidy = el("button", "btn", "Tidy up this note"); tidy.type = "button"; tidy.addEventListener("click", () => run("Turn the new note into clear notes with short headings and a list of next steps with who does what.", tidy));
+    const mail = el("button", "btn", "Draft the follow-up email"); mail.type = "button"; mail.addEventListener("click", () => run("Write a short, warm follow-up email from the broker to the client: what happened, the next steps and the upcoming deadlines. Sign as [Your name].", mail));
+    const sum = el("button", "btn ghost", "Where does this file stand?"); sum.type = "button"; sum.addEventListener("click", () => run("Give the broker a 5-line status of this file: stage, what's done, what's pending, the next deadline and anything at risk.", sum));
+    row.append(tidy, mail, sum);
+  });
+  np.append(ta, row, draft, nlist); drawNotes();
+  const parts = [back, head, info, dp, docp, np];
+  // properties and listings saved to this client from elsewhere
+  if ((c.props || []).length || (c.listings || []).length) {
+    const sp = panel("Saved properties", null, true); const ul = el("ul", "plain");
+    (c.props || []).forEach((p) => { const li = el("li"); const a = el("a", null, p.address || p.h); a.href = "#" + p.h; li.append(a); ul.append(li); });
+    (c.listings || []).forEach((id) => { const L = rows.find((r) => r.listing.id === id); const li = el("li"); const a = el("a", null, L ? L.listing.title : id); a.href = "#" + id; li.append(a); ul.append(li); });
+    sp.append(ul); parts.push(sp);
+  }
+  v.replaceChildren(...parts);
+}
+function renderDocuments() {
+  const v = $("#v-documents");
+  const head = el("div", "pagehead"); head.append(el("h1", null, "Check a document"), el("p", "explain", "A second look before you send or sign: every date and delay, what doesn't add up, the seller's answers to follow up, and what the city's records say about the address."));
+  const box = el("div");
+  renderDocCheck(box, (d, checks, out) => {
+    if (!Clients.list.length) return;
+    const row = el("div", "writerow"); const s = el("select"); s.setAttribute("aria-label", "File");
+    Clients.list.forEach((c) => { const o = el("option", null, c.name); o.value = c.id; s.append(o); });
+    const b = el("button", "btn primary", "Save to this file"); b.type = "button";
+    b.addEventListener("click", () => { const c = fileOf(Clients.get(s.value)); if (!c) return;
+      const title = ({ promise_to_purchase: "Promise to Purchase", sellers_declaration: "Seller's Declaration", inspection_report: "Inspection report" }[d.kind] || "Document");
+      c.docs.unshift({ title, at: todayISO(), checks: checks.map(([x, t]) => [x, String(t).slice(0, 400)]) });
+      (d.dates || []).filter((x) => x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date)).forEach((x, k) => { if (!c.deadlines.some((y) => y.date === x.date && y.label === x.label)) c.deadlines.push({ id: Date.now().toString(36) + k, label: x.label, date: x.date, src: title }); });
+      if (!c.address && d.address) c.address = String(d.address).slice(0, 120);
+      Clients.save(c); b.disabled = true; b.textContent = `Saved to ${c.name}, with its dates`; });
+    row.append(el("span", "lbl", "Save the findings and dates to a file:"), s, b); out.prepend(row);
+  });
+  v.replaceChildren(head, box);
+}
+function commissionPanel() {
+  const p = panel("Commission", "What you take home on a sale, before your own expenses.", true);
+  const f = el("div", "bcform");
+  const fld = (id, label, val) => { const l = el("label", null, label); const i = el("input"); i.id = id; i.type = "text"; i.inputMode = "decimal"; i.value = val; l.append(i); f.append(l); return i; };
+  const pr = fld("cm-price", "Sale price ($)", "650000"), rt = fld("cm-rate", "Commission (% of price)", "5"), co = fld("cm-co", "Share to the other agency (%)", "50"), ag = fld("cm-ag", "Your agency keeps (%)", "20"), fee = fld("cm-fee", "Fixed fees per deal ($)", "0");
+  const out = el("div", "bcout");
+  const calc = () => {
+    const n = (i) => +String(i.value).replace(/[^\d.]/g, "") || 0;
+    const gross = n(pr) * n(rt) / 100, side = gross * (1 - n(co) / 100), mine = side * (1 - n(ag) / 100) - n(fee), gst = mine * 0.05, qst = mine * 0.09975;
+    const big = (k, v, s, cls) => { const x = el("div", "bcbig " + (cls || "")); x.append(el("span", null, k), el("b", null, v), el("small", null, s)); return x; };
+    const tiles = el("div", "bctiles"); tiles.append(big("You take home", money(mine), "Before income tax and your own expenses", "main"), big("Total commission", money(gross), `${n(rt)}% of ${money(n(pr))}`), big("Your agency's side", money(side), `After ${n(co)}% to the other agency`));
+    out.replaceChildren(tiles, factsList([["GST (5%) you collect", money(gst)], ["QST (9.975%) you collect", money(qst)], ["Invoice total with taxes", money(mine + gst + qst)]]),
+      el("p", "hint", "Taxes apply if you're registered for GST and QST (required above $30,000 a year). Splits vary by agency and contract: check yours."));
+  };
+  f.addEventListener("input", calc); const w = el("div", "bcwrap"); w.append(f, out); p.append(w); calc();
+  return p;
+}
+function renderTools() {
+  const v = $("#v-tools");
+  const head = el("div", "pagehead"); head.append(el("h1", null, "Calculators"), el("p", "explain", "The numbers your clients ask about, with Quebec's rules built in."));
+  const tabs = [["costs", "Buying costs"], ["afford", "What can they afford?"], ["rent", "Rent increase (TAL)"], ["commission", "Commission"]];
+  const cur = store.get("toolTab") || "costs";
+  const bar = el("div", "ctabs toolbar"); bar.setAttribute("role", "tablist");
+  const body = el("div", "toolbody");
+  const show = (k) => {
+    store.set("toolTab", k);
+    bar.querySelectorAll(".ctab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.k === k)));
+    if (k === "costs") body.replaceChildren(buyCostsPanel({}, [], false));
+    else if (k === "afford") body.replaceChildren(affordPanel());
+    else if (k === "commission") body.replaceChildren(commissionPanel());
+    else { const p = panel("Rent increase (TAL)", "The Tribunal administratif du logement's method for the yearly increase, with a ready-to-send notice in French.", true); const box = el("div"); p.append(box); renderLandlords(box); body.replaceChildren(p); }
+  };
+  tabs.forEach(([k, l]) => { const b = el("button", "ctab", l); b.type = "button"; b.dataset.k = k; b.setAttribute("role", "tab"); b.addEventListener("click", () => show(k)); bar.append(b); });
+  v.replaceChildren(head, bar, body); show(tabs.some(([k]) => k === cur) ? cur : "costs");
 }
 
 /* ---- wiring ---- */
