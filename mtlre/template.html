@@ -521,6 +521,13 @@ ul.plain { padding-left: 18px; }
 .notetop { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .notemove { min-height: 30px; padding: 2px 10px; font-size: 12.5px; max-width: 220px; }
 @media (max-width: 800px) { .nlayout { grid-template-columns: 1fr; } .nclients { display: none; } .nclientpick { display: block; width: 100%; min-height: 44px; margin-bottom: 12px; border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; background: #fff; font: inherit; } }
+/* ---- privacy notices ---- */
+.ainotice { border: 1px solid #f59e0b; background: #fffbeb; border-radius: 14px; padding: 14px 16px; margin: 0 0 14px; }
+.ainotice b { display: block; margin-bottom: 4px; }
+.ainotice p { margin: 0 0 10px; font-size: 14px; }
+.ainotice.pulse { animation: npulse 1s 2; }
+@keyframes npulse { 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, .35); } }
+.privacy ul { padding-left: 18px; } .privacy li { margin: 6px 0; }
 #s-types { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #s-listonly .linkbtn { display: inline-block; margin-left: 6px; }
 .checkgrid .check1 { min-height: 36px; color: var(--text); cursor: pointer; }
@@ -1125,7 +1132,7 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
         <textarea id="paste" rows="7" placeholder="Triplex à vendre&#10;Montréal (Rosemont/La Petite-Patrie)&#10;849 000 $&#10;Unités résidentielles 1 x 4 ½, 2 x 5 ½&#10;Revenus bruts potentiels 45 600 $ …" aria-describedby="paste-err"></textarea>
         <p class="err" id="paste-err" role="alert"></p>
         <div class="pdfdrop" id="pdfdrop" tabindex="0" role="button" aria-describedby="pdfmsg"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
-          <span><b>Or drop Centris PDFs here</b> (fiche détaillée), one or many, or click to choose them</span><input id="pdffile" type="file" accept="application/pdf,.pdf" multiple hidden></div>
+          <span><b>Or drop Centris PDFs or screenshots here</b> (fiche détaillée, or screenshots of the listing), or click to choose them. You can also paste a screenshot in the box above.</span><input id="pdffile" type="file" accept="application/pdf,.pdf,image/*" multiple hidden></div>
         <p class="found" id="pdfmsg" role="status"></p>
         <details class="importbox"><summary>Or import a file of listings (agency export, CSV or JSON)</summary>
           <p class="help">Columns can be in English or French: address, price, type, units (count or "2 x 4½"), gross revenue, municipal tax, school tax, year built, borough, condo fees, url, description. Each address is looked up in the city's records.</p>
@@ -1353,6 +1360,16 @@ body[data-role="none"] nav.tabs a:not([data-tab="how"]) { display: none; }
   <section id="v-how" class="page" data-view="how" hidden>
     <h1>How it works</h1>
     <p class="explain">Propri is a workspace for brokers: a file per client, with document checks, deadlines, notes and calculators. Every number comes from your documents, public data or an assumption you can change.</p>
+    <div class="panel privacy"><h2>Privacy and security</h2><ul>
+      <li><b>Who can see your files:</b> only you. Files, deadlines, notes, listings and sales are saved in your own space in your Claude account; nobody else can read them, not even teammates or the people who run Propri.</li>
+      <li><b>Sign-in:</b> Propri uses your Claude account, so there's no separate password to steal. If another person signs in on the same browser, Propri clears what the previous person left on that browser.</li>
+      <li><b>Shared computers:</b> use "Sign out and clear this browser" in your profile when you're done. Your files stay in your account and come back when you sign in again.</li>
+      <li><b>What goes to Claude:</b> only what you choose to check, read, tidy or translate (a document, screenshots, a note). It's processed through your Claude account. Propri doesn't keep documents or screenshots, only the findings and notes you save.</li>
+      <li><b>Keep less:</b> leave out social insurance numbers, bank details and ID numbers; Propri never needs them.</li>
+      <li><b>Your rights and your clients':</b> download a copy of all your data, or delete all of it, from your profile. Delete a client's file when you no longer need it; Propri reminds you about closed files after a year.</li>
+      <li><b>Your obligations (Law 25):</b> tell clients you use these tools and why, collect only what the deal needs, and follow your agency's privacy policy and its person in charge of personal information. Propri isn't your agency's official record-keeping system.</li>
+      <li><b>Not legal advice:</b> the document check is a second look. You remain responsible for your forms under OACIQ rules.</li>
+    </ul></div>
     <div class="panel privacy"><h2>Your files are private</h2><p>Files, deadlines and notes are saved to your own account: nobody else can see them, not even teammates. From the documents you check, Propri keeps only what it found (dates and points to review), never the document itself. Your files hold your clients' personal information: tell them you use these tools, as Quebec's privacy law (Law 25) expects, and delete a file once you no longer need it. The document check is a second look, not legal advice: you stay responsible for your forms under OACIQ rules.</p></div>
     <div class="panel privacy"><h2>Your listings stay yours</h2><p>Listings you paste, import or drop in as PDFs stay in your own account: teammates can't see them, and Propri keeps only the numbers it needs (price, units, rents, taxes) and the warning signs it found, not the listing's description or photos. Photos you add stay in your browser. Your clients, visit notes and closed sales are private to you too. What your team shares: saved searches, the rent log (rents you've seen, never tenants' names) and, only if you choose, Propri's numbers for a listing. Everything else on the site is public government data.</p></div>
     <div class="how">
@@ -5960,19 +5977,32 @@ function docChecks(d) {
 function renderDocCheck(box, onDone) {
   const wrap = el("div", "docwrap");
   const dz = el("div", "pdfdrop"); dz.tabIndex = 0; dz.setAttribute("role", "button"); dz.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>';
-  dz.append(el("span", null, "Drop a draft Promise to Purchase, Seller's Declaration or inspection report (PDF), or paste its text below"));
-  const fi = el("input"); fi.type = "file"; fi.accept = "application/pdf,.pdf"; fi.hidden = true; dz.append(fi);
-  const ta = el("textarea", "aitext"); ta.rows = 6; ta.placeholder = "Or paste the document's text here";
+  dz.append(el("span", null, "Drop a Promise to Purchase, Seller's Declaration or inspection report: the PDF, or screenshots or photos of its pages. Or click to choose them."));
+  const fi = el("input"); fi.type = "file"; fi.accept = "application/pdf,.pdf,image/*"; fi.multiple = true; fi.hidden = true; dz.append(fi);
+  const ta = el("textarea", "aitext"); ta.rows = 6; ta.placeholder = "Or paste the document's text here, or paste a screenshot (Ctrl+V)";
   const go = el("button", "btn primary", "Check the document"); go.type = "button";
   const out = el("div", "docout");
-  const priv = el("p", "hint", "The document is read in your browser and sent to Claude to find the dates and answers; Propri doesn't store it. It contains your clients' personal information: tell them you use an AI assistant, as Quebec's privacy law expects. This is a second look, not legal advice: the broker remains responsible for the forms.");
-  const read = async (file) => { out.replaceChildren(el("p", "sub", "Reading the PDF…")); try { ta.value = await pdfText(file); out.replaceChildren(); go.click(); } catch { out.replaceChildren(el("p", "err", "Couldn't read that PDF. Paste its text instead.")); } };
+  const priv = el("p", "hint", "The document, or the screenshots, are sent to Claude to find the dates and answers. Propri doesn't keep them: only the findings you save to a file. This is a second look, not legal advice: you remain responsible for the forms.");
+  const readFiles = async (files) => {
+    files = [...files]; const imgs = files.filter(isImg), pdf = files.find((x) => /pdf/i.test(x.type) || /\.pdf$/i.test(x.name));
+    if (!imgs.length && !pdf) return;
+    if (!aiAllowed(wrap)) return;
+    if (imgs.length) {
+      out.replaceChildren(el("p", "sub", `Reading ${imgs.length} screenshot${imgs.length > 1 ? "s" : ""}…`));
+      try { ta.value = await imagesToText(imgs, "a Quebec real estate document (promise to purchase, seller's declaration, counter-proposal or inspection report)"); out.replaceChildren(); go.click(); }
+      catch (e) { out.replaceChildren(el("p", "err", imgErr(e))); }
+      return;
+    }
+    out.replaceChildren(el("p", "sub", "Reading the PDF…")); try { ta.value = await pdfText(pdf); out.replaceChildren(); go.click(); } catch { out.replaceChildren(el("p", "err", "Couldn't read that PDF. Paste its text, or drop screenshots of the pages.")); } };
+  const read = (file) => readFiles([file]);
+  onImagePaste(ta, readFiles); onImagePaste(dz, readFiles);
   dz.addEventListener("click", () => fi.click()); dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } });
-  fi.addEventListener("change", () => { if (fi.files[0]) read(fi.files[0]); fi.value = ""; });
+  fi.addEventListener("change", () => { if (fi.files.length) readFiles(fi.files); fi.value = ""; });
   ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("over"); })); ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, () => dz.classList.remove("over")));
-  dz.addEventListener("drop", (e) => { e.preventDefault(); const f = [...e.dataTransfer.files].find((x) => /pdf/i.test(x.type) || /\.pdf$/i.test(x.name)); if (f) read(f); });
+  dz.addEventListener("drop", (e) => { e.preventDefault(); readFiles(e.dataTransfer.files); });
   go.addEventListener("click", async () => {
-    const text = ta.value.trim(); if (text.length < 80) { out.replaceChildren(el("p", "err", "Drop the PDF or paste the document's text first.")); return; }
+    const text = ta.value.trim(); if (text.length < 80) { out.replaceChildren(el("p", "err", "Drop the PDF or screenshots, or paste the document's text first.")); return; }
+    if (!aiAllowed(wrap)) return;
     const cap = await capReady; if (!cap.sample) { out.replaceChildren(el("p", "err", "This check needs Claude, which isn't available on this page for you.")); return; }
     go.disabled = true; out.replaceChildren(el("p", "sub", "Reading the document…"));
     let d;
@@ -6009,6 +6039,7 @@ function renderDocCheck(box, onDone) {
     if (onDone) try { onDone(d, checks, out); } catch {}
   });
   wrap.append(el("p", "explain", "A second pair of eyes before you send a form: Propri finds every date and delay, checks they make sense together (financing and inspection before the deed, no weekends or holidays, nothing already past), lists the Seller's Declaration answers that need follow-up, and compares them with the city's records for the address."), dz, ta, go, priv, out);
+  aiNotice(wrap);
   box.replaceChildren(wrap);
 }
 
@@ -6074,7 +6105,7 @@ const Profile = {
     if (v.role === "broker" && (v.name || v.agency || v.phone)) Broker.set({ name: v.name || "", agency: v.agency || "", phone: v.phone || "", email: (Broker.get().email || "") });
     applyRole();
   },
-  signOut() { this.data = null; try { localStorage.removeItem("profile"); } catch {} applyRole(); },
+  signOut() { this.data = null; wipeLocal(); applyRole(); },  // your files stay in your account and come back when you sign in
 };
 function applyRole() {
   const r = Profile.role || "none";
@@ -6101,9 +6132,10 @@ function renderLogin() {
     const to = afterLogin && !PUBLIC_VIEWS.includes(afterLogin) ? afterLogin : "files"; afterLogin = null; location.hash = to;
   });
   const acts = el("div", "lctas"); acts.append(go);
-  if (Profile.role) { const so = el("button", "btn ghost", "Sign out of this browser"); so.type = "button"; so.addEventListener("click", () => { Profile.signOut(); location.hash = ""; }); acts.append(so); }
+  if (Profile.role) { const so = el("button", "btn ghost", "Sign out and clear this browser"); so.type = "button"; so.addEventListener("click", () => { Profile.signOut(); location.hash = ""; location.reload(); }); acts.append(so); }
   const note = el("p", "hint", "Propri runs inside claude.ai, so it uses your Claude account instead of a separate password. Your files, notes and listings stay private to your account.");
   v.replaceChildren(head, form, acts, note);
+  if (Profile.role) v.append(privacyPanel());
 }
 
 
@@ -6166,6 +6198,11 @@ function renderFiles() {
   if (dl.length) { const ics = el("button", "btn ghost", "Add all to my calendar (.ics)"); ics.type = "button"; ics.hidden = true; capReady.then((cp) => { ics.hidden = !cp.downloads; });
     ics.addEventListener("click", () => offerDownload("propri-deadlines.ics", icsFor(dl), ics)); ag.append(ics); }
   parts.push(ag);
+  const yearAgo = new Date(); yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+  const stale = Clients.list.filter((c) => c.stage === "done" && (c.updatedAt || c.createdAt || "") < yearAgo.toISOString());
+  if (stale.length) { const n = el("div", "ainotice"); n.append(el("b", null, `${stale.length} closed file${stale.length > 1 ? "s" : ""} untouched for over a year`),
+    el("p", null, "Personal information should only be kept as long as you need it. Propri isn't your agency's official record: keep that as your agency requires, then delete these files here. You can download a copy first from your profile."));
+    const l = el("div", "actions"); stale.forEach((c) => { const a = el("a", "btn ghost", c.name); a.href = "#" + fileHash(c); l.append(a); }); n.append(l); parts.push(n); }
   const grid = el("div", "fgrid");
   if (!Clients.list.length) grid.append(el("div", "empty", "No files yet. Type your client's name above to open the first one."));
   STAGES.forEach(([sk, sl]) => {
@@ -6396,6 +6433,7 @@ function notesBox(c, opts = {}) {
     const propLabel = () => (propsOf(c).find((p) => p.id === cur) || {}).address || "general (no specific property)";
     const run = async (task, b) => {
       const src = ta.value.trim(); if (!src && !/status/i.test(task)) { ta.focus(); return; }
+      if (!aiAllowed(wrap)) return;
       draft.hidden = false; useDraft.hidden = true; draft.value = "Writing…"; b.disabled = true;
       try {
         const r = await cap.sample(`You assist a Quebec real estate broker. ${task}\nUse only what's given; mark anything uncertain "to confirm". No legal advice.\nClient: ${c.name} (${c.side}). Property: ${propLabel()}.\nNote:\n"""${src.slice(0, 6000)}"""\nEarlier notes on this property: ${JSON.stringify(c.log.filter((n) => (n.prop || "") === cur).slice(0, 5).map((n) => n.text.slice(0, 500)))}`, { onText: ({ text }) => { draft.value = text; } });
@@ -6472,6 +6510,99 @@ function renderNotes() {
   v.replaceChildren(head, mk, Clients.list.length ? pick : el("span"), grid);
 }
 
+
+/* ==== screenshots and photos: read the text in them with Claude (the images are not kept) ==== */
+const isImg = (f) => /^image\//i.test(f.type) || /\.(png|jpe?g|webp|gif)$/i.test(f.name || "");
+async function shrinkImage(file, max = 1800) {
+  try {
+    const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height); if (bmp.close) bmp.close();
+    return await new Promise((res) => cv.toBlob((b) => res(b || file), "image/jpeg", 0.86));
+  } catch { return file; }
+}
+async function imagesToText(files, what) {
+  const cap = await capReady;
+  if (!cap.sample) throw { code: "no_claude" };
+  let lim = {}; try { lim = await cap.sample.limits(); } catch {}
+  if (!lim || !lim.images) throw { code: "no_images" };
+  const blobs = []; for (const f of [...files].filter(isImg).slice(0, 8)) blobs.push(await shrinkImage(f));
+  if (!blobs.length) throw { code: "none" };
+  const r = await cap.sample(`These are ${blobs.length} screenshot(s) or photo(s) of ${what}, in order. Transcribe all of the text you can read, in reading order, exactly as written (French or English): keep every number, amount, date and checkbox answer exactly. Mark a checked box as [X] and an unchecked one as [ ]. If a part is unreadable, write [unreadable]. Output only the transcription, nothing else.`, { images: blobs });
+  return String(r.text || "").trim();
+}
+function imgErr(e) {
+  return e && e.code === "no_images" ? "Reading screenshots isn't available here. Paste the text or drop a PDF instead."
+    : e && e.code === "no_claude" ? "Reading screenshots needs Claude, which isn't available on this page for you."
+    : e && e.code === "not_granted" ? "Claude isn't allowed on this page for you."
+    : "Couldn't read the screenshots. Try clearer ones, or paste the text.";
+}
+// paste an image (e.g. a screenshot copied with Print Screen or Cmd+Shift+4) into an area
+function onImagePaste(target, handler) {
+  target.addEventListener("paste", (e) => { const files = [...(e.clipboardData ? e.clipboardData.files : [])].filter(isImg); if (files.length) { e.preventDefault(); handler(files); } });
+}
+
+/* ==== privacy and security: one account per browser, export, delete everything, AI notice ==== */
+const KEEP_KEYS = ["lang"];
+function wipeLocal() { try { Object.keys(localStorage).forEach((k) => { if (!KEEP_KEYS.includes(k)) localStorage.removeItem(k); }); } catch {} }
+// files saved in this browser belong to one Claude account: if someone else signs in here, clear them
+capReady.then((c) => {
+  if (!c.me) return;
+  const owner = store.get("owner");
+  if (owner && owner !== c.me) { wipeLocal(); store.set("owner", c.me); location.reload(); return; }
+  if (!owner) store.set("owner", c.me);
+});
+function myExport() {
+  const keys = ["profile", "broker", "clients", "mine", "sales", "landlords", "prospects", "leases", "notes", "checks", "saved", "searches"];
+  const out = { exported: new Date().toISOString(), note: "Your Propri data. Keep it somewhere safe: it holds your clients' personal information." };
+  keys.forEach((k) => { const v = store.get(k); if (v != null) out[k] = v; });
+  try { Object.keys(localStorage).filter((k) => /^(visit:|note-draft:)/.test(k)).forEach((k) => { (out.drafts = out.drafts || {})[k] = store.get(k); }); } catch {}
+  return JSON.stringify(out, null, 1);
+}
+async function deleteEverything(status) {
+  const c = await capReady;
+  status.textContent = "Deleting…";
+  if (c.db && c.me) {
+    try {
+      const col = c.db.collection("data/users/" + c.me);
+      const ids = await new Promise((res) => { let done = false; const t = setTimeout(() => { if (!done) { done = true; res([]); } }, 8000);
+        const un = col.onSnapshot((snap) => { if (done) return; done = true; clearTimeout(t); res(snap.docs.map((d) => d.id)); try { un && un(); } catch {} }, () => { if (!done) { done = true; res([]); } }); });
+      for (const id of ids) { try { await col.doc(id).delete(); } catch {} }
+    } catch {}
+    try { const mineIds = new Set((store.get("mine") || []).map((x) => x.id)); for (const d of (TeamDeals.list || [])) if (mineIds.has(d.id)) { try { await c.db.collection("deals").doc(d.id).delete(); } catch {} } } catch {}
+    try { for (const l of (Leases.list || [])) if (l.by === c.me && l.id) { try { await c.db.collection("leases").doc(l.id).delete(); } catch {} } } catch {}
+  }
+  wipeLocal();
+  status.textContent = "Everything is deleted. Reloading…";
+  setTimeout(() => { location.hash = ""; location.reload(); }, 900);
+}
+function privacyPanel() {
+  const p = panel("Your data", "Download a copy of everything, or delete it all from your account and this browser.", true);
+  const row = el("div", "actions");
+  const ex = el("button", "btn", "Download my data (.json)"); ex.type = "button"; ex.hidden = true;
+  capReady.then((cp) => { ex.hidden = !cp.downloads; });
+  ex.addEventListener("click", () => offerDownload(`propri-my-data-${todayISO()}.json`, myExport(), ex));
+  const del = el("button", "btn ghost danger", "Delete all my data"); del.type = "button";
+  const st = el("p", "sub"); st.setAttribute("role", "status");
+  del.addEventListener("click", () => {
+    if (!del.dataset.sure) { del.dataset.sure = "1"; del.textContent = "Yes, delete everything: files, notes, listings, sales"; st.textContent = "This can't be undone. Click again to confirm."; setTimeout(() => { if (del.dataset.sure) { delete del.dataset.sure; del.textContent = "Delete all my data"; st.textContent = ""; } }, 8000); return; }
+    del.disabled = true; deleteEverything(st);
+  });
+  row.append(ex, del); p.append(row, st);
+  return p;
+}
+// shown once, before the first use of the AI tools on a client's information
+function aiNotice(box) {
+  if (store.get("aiOK")) return null;
+  const n = el("div", "ainotice"); n.setAttribute("role", "note");
+  n.append(el("b", null, "Before you use the AI tools"),
+    el("p", null, "When you check a document, read a screenshot, or tidy or translate a note, that content is sent to Claude (Anthropic) through your Claude account to be processed. Propri doesn't keep the documents or screenshots, only what you save. Your clients' personal information is involved: tell them you use these tools, as Quebec's privacy law (Law 25) expects, and leave out what you don't need (social insurance numbers, bank details, ID numbers)."));
+  const ok = el("button", "btn primary", "I understand"); ok.type = "button";
+  ok.addEventListener("click", () => { store.set("aiOK", new Date().toISOString()); n.remove(); });
+  n.append(ok); if (box) box.prepend(n); return n;
+}
+function aiAllowed(box) { if (store.get("aiOK")) return true; const n = box.querySelector(".ainotice") || aiNotice(box); if (n) { n.classList.add("pulse"); n.scrollIntoView({ block: "center", behavior: "smooth" }); } return false; }
+
 /* ---- wiring ---- */
 const TYPES = ["Duplex", "Triplex", "Fourplex", "Fiveplex", "6+ units", "House", "Condo"];
 const LTYPES = ["House", "Condo", "Loft / Studio", "Duplex", "Triplex", "Fourplex", "Fiveplex", "6+ units", "Intergenerational", "Mobile home", "Hobby farm", "Cottage", "Land"];
@@ -6499,10 +6630,19 @@ MineSync.start(); TeamDeals.start(); Sales.start();
 applyRole(); Profile.load().then(() => { applyRole(); if (currentView() === "login") renderLogin(); });
 { const dz = $("#pdfdrop"), fi = $("#pdffile"), msg = $("#pdfmsg");
   dz.addEventListener("click", () => fi.click()); dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } });
-  fi.addEventListener("change", () => { handlePdfs(fi.files, msg); fi.value = ""; });
+  const take = async (files) => {
+    files = [...files]; const imgs = files.filter(isImg);
+    if (!imgs.length) { handlePdfs(files, msg); return; }
+    if (!aiAllowed($("#addpanel") || document.body)) return;
+    msg.textContent = `Reading ${imgs.length} screenshot${imgs.length > 1 ? "s" : ""}…`;
+    try { $("#paste").value = await imagesToText(imgs, "a Centris real estate listing (price, address, units, revenues, taxes, expenses, characteristics)"); msg.textContent = ""; $("#readbtn").click(); }
+    catch (e) { msg.textContent = imgErr(e); }
+  };
+  onImagePaste($("#paste"), take); onImagePaste(dz, take);
+  fi.addEventListener("change", () => { take(fi.files); fi.value = ""; });
   ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("over"); }));
   ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, () => dz.classList.remove("over")));
-  dz.addEventListener("drop", (e) => { e.preventDefault(); handlePdfs(e.dataTransfer.files, msg); }); }
+  dz.addEventListener("drop", (e) => { e.preventDefault(); take(e.dataTransfer.files); }); }
 $("#homeloc").addEventListener("click", (e) => whereAmI(e.currentTarget, $("#homeq-err")));
 $("#mapme").addEventListener("click", () => { if (!navigator.geolocation) return; $("#mapstatus").textContent = "Finding where you are…";
   navigator.geolocation.getCurrentPosition((p) => { $("#mapstatus").textContent = ""; MapAround.show(p.coords.latitude, p.coords.longitude, LANG === "fr" ? "Vous êtes ici" : "You are here"); },
